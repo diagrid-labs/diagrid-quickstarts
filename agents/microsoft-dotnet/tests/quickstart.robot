@@ -79,13 +79,12 @@ Csharp Microsoft-Dotnet Quickstart
     # module for the ordering this closes.
     Wait Until Log Contains     ${log}    ${SERVING_MARKER}    timeout=180s
 
-    # CATALYST_PROBE_MARKERS is empty for this suite, so this loop is a no-op. It
-    # stays because the gap it guards is real here too: every gate above is
-    # satisfied by the local process, and a workflow call made before Diagrid has
-    # attached hangs unrecoverably (measured on agents/langgraph, 2026-08-27).
-    # Giving this suite the gate is a data change in its variables module, not a
-    # change here — see CATALYST_PROBE_MARKERS there for what has to be observed
-    # first.
+    # Every gate above is satisfied by the local process, and a workflow call made
+    # before Diagrid has attached hangs unrecoverably (measured on
+    # agents/langgraph, 2026-08-27). This suite's marker is the ASP.NET request
+    # line for an inbound call through the tunnel proxy, not the uvicorn-shaped
+    # `GET /dapr/config` — see CATALYST_PROBE_MARKERS in the data module, and the
+    # appsettings log level it depends on.
     FOR    ${marker}    IN    @{qs}[catalyst_probe_markers]
         Wait Until Catalyst Attached    ${log}    ${marker}
     END

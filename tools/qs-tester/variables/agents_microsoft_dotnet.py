@@ -68,21 +68,36 @@ CONNECTED_APPS = (("event-planner", APP_PORT),)
 # them the cause. Observed 2026-09-02.
 SERVING_MARKER = f"Now listening on: http://localhost:{APP_PORT}"
 
-# EMPTY, NOT VERIFIED. `Wait Until Catalyst Attached` waits for the first inbound
-# request Diagrid makes back through the dev tunnel, which is the point at which
-# workflow calls stop hanging. Measured on agents/langgraph 2026-08-27: a call
-# made before that hangs forever and twelve retries over 181s never recovered it,
-# while the same call gated on the marker answered in ~1s three runs running.
-# Nothing about that race is Python-specific, so this suite is very likely exposed
-# to it too.
+# `Wait Until Catalyst Attached` waits for the first inbound request Diagrid
+# makes back through the dev tunnel, which is the point at which workflow calls
+# stop hanging. Measured on agents/langgraph 2026-08-27: a call made before that
+# hangs forever and twelve retries over 181s never recovered it, while the same
+# call gated on the marker answered in ~1s three runs running. Nothing about that
+# race is Python-specific, so this suite is exposed to it too.
 #
-# It is empty rather than guessed because the marker is whatever THIS app's
-# logging makes visible for an inbound request, and this ASP.NET app's request logging has not been
-# checked. A marker that never appears makes the gate time out (loud, and the
-# suite fails); a marker matched from the wrong line would let the suite through
-# early (silent, and the run hangs). Fill this in by running the quickstart once
-# and reading what the app logs when Diagrid probes it.
-CATALYST_PROBE_MARKERS = ()
+# The marker is whatever THIS app's logging makes visible for an inbound request,
+# so it is not the `GET /dapr/config` the uvicorn-based suites use. ASP.NET logs
+# the request line with the request's own Host header, and Diagrid probes through
+# its tunnel proxy, so the line reads:
+#
+#     Request starting HTTP/1.1 GET http://tunnels-proxy.<region>.cloud...
+#
+# Truncated before the domain on purpose: the part after `tunnels-proxy` is
+# region-specific and would pin this suite to one region. Truncated after it too,
+# rather than matched on the path, because the proxy host is what makes the line
+# inbound-only; a bare `GET /dapr/config` would also match a request the app made
+# to itself.
+#
+# This needs `Microsoft.AspNetCore` at `Information` in both appsettings files.
+# At `Warning` ASP.NET logs no request line at all and this gate would time out.
+# `dotnet run` uses Production (there is no launchSettings.json), but a developer
+# who sets ASPNETCORE_ENVIRONMENT=Development has to see the same, which is why
+# the Development file is raised as well.
+#
+# Observed once, on 2026-08-28, and not re-observed since: if this gate starts
+# timing out at 180s on a suite that was passing, suspect the proxy host before
+# suspecting the app.
+CATALYST_PROBE_MARKERS = ("Request starting HTTP/1.1 GET http://tunnels-proxy",)
 
 # Empty because the quickstart ships a canned offline model and only calls a real
 # provider when DIAGRID_QUICKSTART_MODEL=openai, which is not the path this suite
