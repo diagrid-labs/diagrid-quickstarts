@@ -29,7 +29,7 @@ jobs:
       - name: build local
         run: |
           cd workflow/java
-          mvn clean install
+          bash "$GITHUB_WORKSPACE/tools/qs-tester/ci/mvn-retry.sh" clean install
 
       - name: Configure AWS credentials
         if: github.event_name != 'pull_request'
