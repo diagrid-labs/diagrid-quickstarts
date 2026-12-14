@@ -68,6 +68,8 @@ uv run diagrid dev run -f dev-python-durable-agent.yaml --approve
 
 Wait until the output shows `Uvicorn running on <localhost:port>`.
 
+> **Tip:** `Uvicorn running on` means the local HTTP server is listening, not that Diagrid has attached to it. Before sending the request in step 2, wait for a line containing `GET /dapr/config`: that is Diagrid's first inbound request through the dev tunnel, and it is the point at which the workflow worker stream is ready. A request sent before it can fail with HTTP 500 (`failed to create workflow instance: context canceled`).
+
 ### 2. Trigger a Durable Agent run
 
 From a new terminal window:
