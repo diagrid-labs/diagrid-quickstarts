@@ -3,9 +3,9 @@ name = "strands-agent"
 version = "0.1.0"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    "diagrid[strands]==0.5.0",
-    "fastapi==0.136.1",
-    "uvicorn[standard]==0.46.0",
+    "diagrid[strands]==0.6.0",
+    "fastapi==0.167.0",
+    "uvicorn[standard]==0.56.0",
 ]
 
 [tool.uv]
