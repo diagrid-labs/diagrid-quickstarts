@@ -410,6 +410,26 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      # Same rolling cache the canonical `e2e` job uses, and the same store: the
+      # key can never hit, so every run saves a fresh snapshot, and the
+      # restore-key brings back the newest previous one. The cache is additive
+      # rather than authoritative, which is why no invalidation rule is needed.
+      # Maven coordinates are immutable, a new dependency is downloaded once and
+      # folded in, and a dropped one costs only disk.
+      #
+      # Without this every agents/spring-ai leg fetched the whole Spring tree
+      # from Maven Central on every run, and Central rate-limits CI: job
+      # 151928708103 died on "status code: 429, reason phrase: Too Many
+      # Requests" resolving spring-boot-starter-parent, while the canonical java
+      # leg in the same run restored maven-qs-49326954720 and passed.
+      - name: Cache Maven repository
+        if: matrix.runtime == 'java'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: maven-qs-${{ github.run_id }}
+          restore-keys: maven-qs-
+
       - name: Set up Node
         if: matrix.runtime == 'javascript'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
