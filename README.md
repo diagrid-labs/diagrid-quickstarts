@@ -1,8 +1,8 @@
 # Diagrid Quickstarts
 
-[![E2E quickstart tests](https://github.com/diagridio/catalyst-quickstarts/actions/workflows/e2e-quickstarts.yml/badge.svg)](https://github.com/diagridio/catalyst-quickstarts/actions/workflows/e2e-quickstarts.yml)
+[![E2E quickstart tests](https://github.com/diagrid-labs/diagrid-quickstarts/actions/workflows/e2e-quickstarts.yml/badge.svg)](https://github.com/diagrid-labs/diagrid-quickstarts/actions/workflows/e2e-quickstarts.yml)
 
-[Diagrid](https://diagrid.ws/catalyst-quickstarts) is durable execution for AI agents and workflows, built on Dapr Workflow. An agent or workflow running on Diagrid keeps its state and picks up where it left off after a crash, restart or redeploy, instead of starting over.
+[Diagrid](https://diagrid.ws/diagrid-quickstarts) is durable execution for AI agents and workflows, built on Dapr Workflow. An agent or workflow running on Diagrid keeps its state and picks up where it left off after a crash, restart or redeploy, instead of starting over.
 
 These step-by-step quickstarts show how. Choose one based on what you want to build.
 
@@ -115,4 +115,4 @@ Implement the request/reply pattern.
 
 ## Documentation
 
-For full documentation, visit the [Diagrid quickstarts docs](https://diagrid.ws/catalyst-quickstarts).
+For full documentation, visit the [Diagrid quickstarts docs](https://diagrid.ws/diagrid-quickstarts).
