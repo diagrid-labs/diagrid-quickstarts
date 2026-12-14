@@ -59,7 +59,7 @@ diagrid whoami
 ## 3. Clone the quickstart
 
 ```bash
-git clone https://github.com/diagridio/catalyst-quickstarts.git diagrid-quickstarts
+git clone https://github.com/diagrid-labs/diagrid-quickstarts.git diagrid-quickstarts
 cd diagrid-quickstarts/migration
 ```
 
