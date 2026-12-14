@@ -1,4 +1,4 @@
-module github.com/diagridio/catalyst-quickstarts/migration
+module github.com/diagrid-labs/diagrid-quickstarts/migration
 
 go 1.25.9
 

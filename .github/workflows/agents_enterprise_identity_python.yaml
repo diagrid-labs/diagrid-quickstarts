@@ -19,10 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: "read"
-    if: github.repository_owner == 'diagridio'
+    if: contains(fromJSON('["diagridio", "diagrid-labs"]'), github.repository_owner)
     steps:
-      - uses: actions/checkout@v3
-      - uses: astral-sh/setup-uv@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       # pytest is an ephemeral dependency on purpose. Adding it to
       # pyproject.toml would force a uv.lock regeneration, and a stale lock
@@ -32,7 +32,7 @@ jobs:
       # No filename: pyproject.toml pins python_files to test_*.py, so every test
       # file in the directory runs and a new one needs no edit here.
       #
-      # No credentials and no network: the tests stand the Catalyst identity
+      # No credentials and no network: the tests stand the Diagrid identity
       # plane up in-process (local_identity.build_local_issuer) and drive the
       # app under starlette's TestClient, so the 200 and 403 paths the Robot
       # suite cannot reach are covered here instead.

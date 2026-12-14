@@ -1,4 +1,4 @@
-module github.com/diagridio/catalyst-quickstarts/agents/langchaingo/enterprise-identity
+module github.com/diagrid-labs/diagrid-quickstarts/agents/langchaingo/enterprise-identity
 
 // go-ai v0.2.0 declares go 1.26.4, so this module cannot ask for less.
 go 1.26.4

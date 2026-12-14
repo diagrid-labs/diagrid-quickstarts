@@ -3,6 +3,12 @@
 # Please see the documentation for more information:
 # https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
 # https://containers.dev/guide/dependabot
+#
+# Version updates are grouped so each ecosystem opens at most one or two pull
+# requests a week instead of one per dependency per directory. Security updates
+# for the language ecosystems are grouped the same way. Ungrouped, they opened
+# one pull request per advisory per directory: 47 of them went stale, and after
+# the move to this organisation Dependabot would no longer rebase any of them.
 
 version: 2
 updates:
@@ -10,3 +16,183 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    groups:
+      devcontainers:
+        applies-to: version-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
+
+  # One entry for every directory with a Dockerfile, so the groups below cover
+  # all of them. Add new quickstart directories here.
+  - package-ecosystem: "docker"
+    directories:
+      - "/agents/adk"
+      - "/agents/amazon-bedrock-agentcore"
+      - "/agents/base"
+      - "/agents/claude-agents"
+      - "/agents/crewai"
+      - "/agents/dapr-agents/durable-agent"
+      - "/agents/dapr-agents/orchestrator"
+      - "/agents/deepagents"
+      - "/agents/goose"
+      - "/agents/langchaingo/enterprise-identity"
+      - "/agents/langgraph"
+      - "/agents/langgraph/enterprise-identity"
+      - "/agents/langgraphjs/enterprise-identity"
+      - "/agents/mastra"
+      - "/agents/microsoft-dotnet/enterprise-identity/agent"
+      - "/agents/microsoft-dotnet/enterprise-identity/crm-mcp"
+      - "/agents/openai-agents"
+      - "/agents/pydantic-ai"
+      - "/agents/spring-ai/enterprise-identity/crm-mcp"
+      - "/agents/spring-ai/enterprise-identity/identity-agent"
+      - "/agents/strands"
+      - "/dapr-agents/durable-agent"
+      - "/dapr-agents/multi-agent-workflow"
+      - "/invocation/csharp/client"
+      - "/invocation/csharp/server"
+      - "/invocation/java/client"
+      - "/invocation/java/server"
+      - "/invocation/javascript/client"
+      - "/invocation/javascript/server"
+      - "/invocation/python/client"
+      - "/invocation/python/server"
+      - "/mcp-auth/python/mcp_client"
+      - "/mcp-auth/python/mcp_server"
+      - "/migration/app"
+      - "/pubsub/csharp/publisher"
+      - "/pubsub/csharp/subscriber"
+      - "/pubsub/java/publisher"
+      - "/pubsub/java/subscriber"
+      - "/pubsub/javascript/publisher"
+      - "/pubsub/javascript/subscriber"
+      - "/pubsub/python/publisher"
+      - "/pubsub/python/subscriber"
+      - "/state/csharp"
+      - "/state/java"
+      - "/state/javascript"
+      - "/state/python"
+      - "/workflow/csharp"
+      - "/workflow/java"
+      - "/workflow/javascript"
+      - "/workflow/python"
+    schedule:
+      interval: weekly
+    groups:
+      # Minor and patch image bumps across all quickstarts in one pull request.
+      docker-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      # Major image bumps (for example a new Java, .NET or Node release) in a
+      # separate pull request, because they are more likely to break a build.
+      docker-major:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "major"
+
+  # One entry for every directory with a uv.lock manifest. Add new
+  # quickstart directories here.
+  - package-ecosystem: "uv"
+    directories:
+      - "/agents/adk"
+      - "/agents/amazon-bedrock-agentcore"
+      - "/agents/base"
+      - "/agents/claude-agents"
+      - "/agents/crewai"
+      - "/agents/dapr-agents/durable-agent"
+      - "/agents/dapr-agents/orchestrator"
+      - "/agents/deepagents"
+      - "/agents/langgraph"
+      - "/agents/langgraph/enterprise-identity"
+      - "/agents/openai-agents"
+      - "/agents/pydantic-ai"
+      - "/agents/strands"
+      - "/dapr-agents/durable-agent"
+      - "/dapr-agents/multi-agent-orchestrator"
+      - "/dapr-agents/multi-agent-workflow"
+      - "/invocation/python"
+      - "/mcp-auth/python"
+      - "/pubsub/python"
+      - "/state/python"
+      - "/tools/qs-tester"
+      - "/workflow/python"
+    schedule:
+      interval: weekly
+    groups:
+      python-version:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      python-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  # One entry for every directory with a package-lock.json manifest. Add new
+  # quickstart directories here.
+  - package-ecosystem: "npm"
+    directories:
+      - "/agents/langgraphjs/enterprise-identity"
+      - "/agents/mastra"
+      - "/invocation/javascript/client"
+      - "/invocation/javascript/server"
+      - "/pubsub/javascript"
+      - "/pubsub/javascript/publisher"
+      - "/pubsub/javascript/subscriber"
+      - "/state/javascript"
+      - "/workflow/javascript"
+    schedule:
+      interval: weekly
+    groups:
+      javascript-version:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      javascript-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  # One entry for every directory with a pom.xml manifest. Add new
+  # quickstart directories here.
+  - package-ecosystem: "maven"
+    directories:
+      - "/agents/spring-ai/crash-recovery"
+      - "/agents/spring-ai/durable-memory"
+      - "/agents/spring-ai/enterprise-identity"
+      - "/agents/spring-ai/enterprise-identity/crm-mcp"
+      - "/agents/spring-ai/enterprise-identity/identity-agent"
+      - "/agents/spring-ai/event-planner"
+      - "/invocation/java/client"
+      - "/invocation/java/server"
+      - "/pubsub/java/publisher"
+      - "/pubsub/java/subscriber"
+      - "/state/java"
+      - "/workflow/java"
+    schedule:
+      interval: weekly
+    groups:
+      java-version:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      java-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
