@@ -18,10 +18,10 @@ jobs:
       contents: "read"
       id-token: "write"
     environment: shared-production
-    if: github.repository_owner == 'diagridio'
+    if: contains(fromJSON('["diagridio", "diagrid-labs"]'), github.repository_owner)
     steps:
-      - uses: actions/checkout@v3
-      - uses: astral-sh/setup-uv@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: build local
         run: |
@@ -29,7 +29,7 @@ jobs:
 
       - name: Configure AWS credentials
         if: github.event_name != 'pull_request'
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_CI_ROLE }}
           aws-region: ${{ vars.AWS_CI_REGION }}
@@ -37,13 +37,13 @@ jobs:
       - name: Login to Amazon ECR
         if: github.event_name != 'pull_request'
         id: login-ecr
-        uses: aws-actions/amazon-ecr-login@v2
+        uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2.2.1
         with:
           registry-type: public
 
       - name: Set up Docker Buildx
         if: github.event_name != 'pull_request'
-        uses: docker/setup-buildx-action@v3.6.1
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: build and push client image
         if: github.event_name != 'pull_request'

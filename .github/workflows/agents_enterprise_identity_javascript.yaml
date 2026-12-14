@@ -19,10 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: "read"
-    if: github.repository_owner == 'diagridio'
+    if: contains(fromJSON('["diagridio", "diagrid-labs"]'), github.repository_owner)
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: "npm"
@@ -43,7 +43,7 @@ jobs:
       # types rather than checking them, so a type error would otherwise ship
       # silently and the tests would still pass.
       #
-      # No credentials and no network: the tests stand the Catalyst identity
+      # No credentials and no network: the tests stand the Diagrid identity
       # plane up in-process (local_identity.buildLocalIssuer) and drive
       # main.ts's own `buildApp` on a loopback port, so the 200 and 403 paths
       # the Robot suite cannot reach are covered here instead.

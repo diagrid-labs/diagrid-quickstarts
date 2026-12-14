@@ -19,15 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: "read"
-    if: github.repository_owner == 'diagridio'
+    if: contains(fromJSON('["diagridio", "diagrid-labs"]'), github.repository_owner)
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Pinned to the toolchain the quickstart's go.mod asks for, which is the
       # one github.com/diagridio/go-ai v0.2.0 requires. Without this step the
       # runner's older Go would have to download a toolchain mid-build, and with
       # GOTOOLCHAIN=local it would fail outright.
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.26.4'
           cache-dependency-path: agents/langchaingo/enterprise-identity/go.sum
@@ -50,7 +50,7 @@ jobs:
       # mint a credential the app accepts. The shipped image is built WITHOUT the
       # tag, which is what keeps the throwaway issuer out of it.
       #
-      # No credentials and no network off loopback: the tests stand the Catalyst
+      # No credentials and no network off loopback: the tests stand the Diagrid
       # identity plane up in-process (buildLocalIssuer) and drive the app's own
       # handlers, so the 200 and 403 paths the Robot suite cannot reach are
       # covered here instead. The outbound leg is exercised against a stand-in
