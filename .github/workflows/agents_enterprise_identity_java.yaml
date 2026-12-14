@@ -53,4 +53,4 @@ jobs:
       # in it, and DIAGRID_QUICKSTART_IDENTITY=local on it exits at startup.
       - name: inbound identity tests
         run: |
-          cd agents/spring-ai/enterprise-identity && mvn -B verify
+          cd agents/spring-ai/enterprise-identity && bash "$GITHUB_WORKSPACE/tools/qs-tester/ci/mvn-retry.sh" -B verify
