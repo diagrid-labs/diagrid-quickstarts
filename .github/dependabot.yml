@@ -6,8 +6,9 @@
 #
 # Version updates are grouped so each ecosystem opens at most one or two pull
 # requests a week instead of one per dependency per directory. Security updates
-# are not grouped: each one still opens its own pull request so it can merge on
-# its own without waiting for unrelated version bumps.
+# for the language ecosystems are grouped the same way. Ungrouped, they opened
+# one pull request per advisory per directory: 47 of them went stale, and after
+# the move to this organisation Dependabot would no longer rebase any of them.
 
 version: 2
 updates:
@@ -104,3 +105,94 @@ updates:
           - "*"
         update-types:
           - "major"
+
+  # One entry for every directory with a uv.lock manifest. Add new
+  # quickstart directories here.
+  - package-ecosystem: "uv"
+    directories:
+      - "/agents/adk"
+      - "/agents/amazon-bedrock-agentcore"
+      - "/agents/base"
+      - "/agents/claude-agents"
+      - "/agents/crewai"
+      - "/agents/dapr-agents/durable-agent"
+      - "/agents/dapr-agents/orchestrator"
+      - "/agents/deepagents"
+      - "/agents/langgraph"
+      - "/agents/langgraph/enterprise-identity"
+      - "/agents/openai-agents"
+      - "/agents/pydantic-ai"
+      - "/agents/strands"
+      - "/dapr-agents/durable-agent"
+      - "/dapr-agents/multi-agent-orchestrator"
+      - "/dapr-agents/multi-agent-workflow"
+      - "/invocation/python"
+      - "/mcp-auth/python"
+      - "/pubsub/python"
+      - "/state/python"
+      - "/tools/qs-tester"
+      - "/workflow/python"
+    schedule:
+      interval: weekly
+    groups:
+      python-version:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      python-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  # One entry for every directory with a package-lock.json manifest. Add new
+  # quickstart directories here.
+  - package-ecosystem: "npm"
+    directories:
+      - "/agents/langgraphjs/enterprise-identity"
+      - "/agents/mastra"
+      - "/invocation/javascript/client"
+      - "/invocation/javascript/server"
+      - "/pubsub/javascript"
+      - "/pubsub/javascript/publisher"
+      - "/pubsub/javascript/subscriber"
+      - "/state/javascript"
+      - "/workflow/javascript"
+    schedule:
+      interval: weekly
+    groups:
+      javascript-version:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      javascript-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  # One entry for every directory with a pom.xml manifest. Add new
+  # quickstart directories here.
+  - package-ecosystem: "maven"
+    directories:
+      - "/agents/spring-ai/crash-recovery"
+      - "/agents/spring-ai/durable-memory"
+      - "/agents/spring-ai/enterprise-identity"
+      - "/agents/spring-ai/enterprise-identity/crm-mcp"
+      - "/agents/spring-ai/enterprise-identity/identity-agent"
+      - "/agents/spring-ai/event-planner"
+      - "/invocation/java/client"
+      - "/invocation/java/server"
+      - "/pubsub/java/publisher"
+      - "/pubsub/java/subscriber"
+      - "/state/java"
+      - "/workflow/java"
+    schedule:
+      interval: weekly
+    groups:
+      java-version:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      java-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
