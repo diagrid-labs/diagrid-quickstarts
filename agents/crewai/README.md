@@ -73,7 +73,7 @@ uv run diagrid dev run -f dev-python-crewai.yaml  --approve
 
 Wait until the output shows `Uvicorn running on <localhost:port>`.
 
-> **Tip:** Wait until you see the log `Connected App ID "venue-scout" to http://localhost:8001` in the terminal before proceeding, to ensure the application is connected to Catalyst. Catalyst takes a few seconds after connection to attach and initialize the workflow worker: if the request in step 2 returns HTTP 500 (`failed to create workflow instance: context canceled`), wait a few seconds and send it again.
+> **Tip:** `Uvicorn running on` means the local HTTP server is listening, not that Diagrid has attached to it. Before sending the request in step 2, wait for a line containing `GET /dapr/config`: that is Diagrid's first inbound request through the dev tunnel, and it is the point at which the workflow worker stream is ready. A request sent before it can fail with HTTP 500 (`failed to create workflow instance: context canceled`).
 
 ### 2. Trigger a Workflow
 
@@ -128,7 +128,7 @@ uv run diagrid dev run -f dev-crash-test.yaml --approve
 
 Wait for `Uvicorn running on http://0.0.0.0:8001`. The port is pinned in `dev-crash-test.yaml`, so the `localhost:8001` requests below always work as written.
 
-> **Tip:** Wait until you see the log `Connected App ID "venue-scout" to http://localhost:8001` in the terminal before sending the request. If the first request returns an error while Catalyst attaches, wait a few seconds and retry.
+> **Tip:** Wait for a line containing `GET /dapr/config` before sending the request below. That is Diagrid's first inbound request through the dev tunnel; `Uvicorn running on` only means the local HTTP server is listening.
 
 ### 5. Run under an ID you own
 
