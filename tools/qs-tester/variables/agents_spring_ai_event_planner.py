@@ -76,6 +76,18 @@ SERVING_MARKER = f"Tomcat started on port {APP_PORT}"
 # `SECRETS = ()` declaration below would be untested.
 OFFLINE_MODEL_MARKER = ">>> Using the canned offline model"
 
+# The two tool lines the README prints verbatim in "### 2. Trigger the Agent",
+# transcribed rather than read out of EventPlannerTools.java. TOOL 1 completing
+# is what gives the documented "## Crash Recovery" resume something to resume;
+# TOOL 2 starting is the last line before the JVM dies, so the pair brackets the
+# crash and a halt that fired at the wrong moment still fails the suite.
+#
+# There is no third marker for the kill itself. `Runtime.getRuntime().halt(1)`
+# skips shutdown hooks and prints nothing, which is why the port check in the
+# suite, not a log line, is what proves the process died.
+STEP1_DONE_MARKER = ">>> TOOL 1 COMPLETE: Found 3 venues"
+STEP2_MARKER = ">>> TOOL 2: Comparing venues..."
+
 # EMPTY, NOT VERIFIED. `Wait Until Catalyst Attached` waits for the first inbound
 # request Diagrid makes back through the dev tunnel, which is the point at which
 # workflow calls stop hanging. Measured on agents/langgraph 2026-08-27: a call
@@ -104,28 +116,33 @@ SECRETS = ()
 # deliberately crashes the process mid-request, so the curl call never returns a
 # result.
 #
-# `status` is NOT a transcription, and it is now known to be UNREACHABLE. This
-# README documents no status code, and `EventPlannerTools.stepTwoCompare` calls
+# `status` is None because this call never returns one. This README documents
+# no status code, and `EventPlannerTools.stepTwoCompare` calls
 # `Runtime.getRuntime().halt(1)` unconditionally before the controller returns.
 # Measured 2026-09-02, running offline against the canned model: TOOL 1 and TOOL
 # 2 both fire and the JVM then dies mid-request, so curl exits 000 with the port
 # closed and there is no status code to record.
 #
-# The 200 is left standing on purpose rather than replaced with a passing
-# assertion. There is no response to transcribe, and encoding "the connection
-# dies" here would assert the crash as the quickstart's documented outcome when
-# the README's outcome is the RECOVERY — reached only by commenting the halt out,
-# a source edit no suite should make. So this suite stays red and `nightly:
-# False` in suites.py, and the crash coverage lives in the crash-recovery
-# sibling, whose `kill_after_seconds` makes the same crash a runtime request.
-# Recorded in the harness README's Limitations.
+# A 200 stood here until it was replaced by the assertion the README actually
+# documents. "### 2. Trigger the Agent" ends with "The process exits — this is
+# expected. (The `curl` call does not return a result: the app died
+# mid-request.)", so the dropped connection IS the documented outcome of this
+# step, and asserting it is transcription. What stays out of reach is "## Crash
+# Recovery", which needs the halt line commented out first: a source edit no
+# suite should make, so it keeps its UNCOVERED reasoning below. The recovery
+# BEHAVIOUR is covered by the crash-recovery sibling, whose `kill_after_seconds`
+# makes the same crash a runtime request.
+#
+# The suite reads `status` only to confirm it is None before firing the call, so
+# putting a number back here fails loudly instead of quietly asserting something
+# unreachable.
 REQUESTS = (
     {
         "method": "POST",
         "port": APP_PORT,
         "path": "/run",
         "payload": {"prompt": "Find a venue in Austin for a company gala"},
-        "status": 200,
+        "status": None,
         "field": None,
     },
 )

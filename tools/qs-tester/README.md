@@ -201,11 +201,13 @@ differ and are worth knowing before you touch one:
 3. **Assertions are structural.** Responses contain model output, so the suites
    assert a status code, a named field being present and non-empty where a
    response shape is known, and a log marker showing the expected tool ran. Be
-   careful with the status code: **none of the four READMEs behind the
+   careful with the status code: **none of the three READMEs behind the
    `status: 200` suites documents one** (`agents/langgraph`,
-   `agents/microsoft-dotnet`, `agents/spring-ai/crash-recovery`,
-   `agents/spring-ai/event-planner`), so that 200 is an assumption rather than a
-   transcription, and for some of them it is probably wrong — see "Limitations".
+   `agents/microsoft-dotnet`, `agents/spring-ai/crash-recovery`), so that 200 is
+   an assumption rather than a transcription — see "Limitations".
+   `agents/spring-ai/event-planner` used to be a fourth; its README documents a
+   dropped connection instead ("The process exits — this is expected"), so it now
+   carries `status: None` and asserts the crash.
    The two `enterprise-identity` suites are the counterexample: each README prints
    `HTTP/1.1 401 Unauthorized`, so their `status: 401` really is transcribed, and
    the response carries no model output, which is why they can assert an exact
@@ -564,8 +566,10 @@ config, not a typo.
     `suites.py` row. No mutation check, so it stays `False`.
   - `agents/spring-ai/crash-recovery` has the first half. Green live run
     2026-09-02, offline, covering the crash and the recovery. No mutation check.
-  - `agents/spring-ai/event-planner` **cannot reach the first half**, and no
-    amount of suite work changes that; see its own bullet below.
+  - `agents/spring-ai/event-planner` can reach the first half now that it
+    asserts the documented crash instead of an unreachable 200, but no live run
+    has been recorded since that change and no mutation check has been run, so it
+    stays `False`; see its own bullet below.
     - The `enterprise-identity` suites have **neither** half: no live run in the
       scheduled build and no mutation check. Each does have an offline measurement
       that its one HTTP assertion is real — the app builds, serves on its
@@ -655,19 +659,28 @@ config, not a typo.
     - `agents/microsoft-dotnet` **does** answer 200. Its README's "The process
       exits — this is expected" describes a later documented step, not the
       trigger, so the assertion was right and the suite is green.
-    - `agents/spring-ai/event-planner` **never can**.
+    - `agents/spring-ai/event-planner` **never can**, and no longer tries.
       `EventPlannerTools.stepTwoCompare` calls `Runtime.getRuntime().halt(1)`
       *unconditionally* — no flag, no property, no env var — so the JVM dies
-      before the controller returns. The 200 is unreachable by design rather
-      than by accident, and the README's documented outcome is the **recovery**,
-      reached only by commenting that line out and restarting — a source edit no
-      suite should make. So the assertion stays as it is and the suite stays red
-      and `nightly: False`, which is the honest state rather than a gap to be
-      closed: the fix belongs in the quickstart (make the crash a runtime
-      request, as `crash-recovery`'s `kill_after_seconds` does) not in the
-      harness. Encoding "the connection dies" as the expectation would assert the
-      crash as the documented outcome and quietly retire the recovery from
-      coverage.
+      before the controller returns. The 200 was unreachable by design rather
+      than by accident.
+
+      It stayed red for a while on the reasoning that encoding "the connection
+      dies" would assert the crash as the documented outcome and quietly retire
+      the recovery from coverage. The README splits those two, though: "### 2.
+      Trigger the Agent" ends with "The process exits — this is expected. (The
+      `curl` call does not return a result: the app died mid-request.)", and
+      "## Crash Recovery" is a separate section reached only by commenting the
+      halt line out. Asserting the first is transcription; the second is the one
+      no suite should reach, because it needs a source edit.
+
+      So the suite now does what `agents/microsoft-dotnet` does for its own
+      self-kill: fire the documented call and ignore its outcome, bracket the
+      crash with the two tool markers the README prints, and prove the process
+      died with `Port Refuses Connections`. `status` is `None`, and the suite
+      checks that before firing, so putting a number back fails loudly. The
+      recovery BEHAVIOUR stays covered by `crash-recovery`, whose
+      `kill_after_seconds` makes the same crash a runtime request.
 
       **It took two runs to see that, and the first one lied.** Run 1 failed with
       `Connection refused` having logged no Spring Boot output at all: this suite
@@ -713,15 +726,15 @@ config, not a typo.
   - Registering these added two runtimes to this family: `go`, which needed a
     `Set up Go` step in the `e2e-agents` job, and `javascript`, whose `setup-node`
     step had never run for an agent suite before.
-  - **None of the four agent READMEs behind a `status: 200` documents a status
+  - **None of the three agent READMEs behind a `status: 200` documents a status
     code**, so `REQUESTS[...]["status"] = 200` in `variables/agents_langgraph.py`,
-    `variables/agents_microsoft_dotnet.py`,
-    `variables/agents_spring_ai_crash_recovery.py` and
-  `variables/agents_spring_ai_event_planner.py` is an assumption in every case,
+    `variables/agents_microsoft_dotnet.py` and
+  `variables/agents_spring_ai_crash_recovery.py` is an assumption in every case,
   not something transcribed. (`variables/agents_enterprise_identity.py` is the
   exception — see the bullet above.) For `agents/langgraph` a 200 is at least plausible
-  — the endpoint returns normally — but it is still unverified. For the other
-  two it is worse than unverified; see the bullet above.
+  — the endpoint returns normally — but it is still unverified.
+  `variables/agents_spring_ai_event_planner.py` was a fourth until its 200 was
+  replaced by `None` and the crash assertion; see the bullet above.
   `agents/microsoft-dotnet/enterprise-identity` is the exception: its README
   prints `HTTP/1.1 401 Unauthorized` and the body beneath the documented `curl`,
   so both statuses in `variables/agents_enterprise_identity_csharp.py` are

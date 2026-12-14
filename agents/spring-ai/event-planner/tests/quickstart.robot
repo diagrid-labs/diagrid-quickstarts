@@ -97,34 +97,52 @@ Java Spring-Ai-Event-Planner Quickstart
     # died with `Connection refused` before the quickstart had run anything at all.
     Wait Until Log Contains     ${log}    ${SERVING_MARKER}          timeout=180s
 
-    # The documented calls, in documented order. README "### 2. Trigger the Agent".
-    # `commands` and `log_marker` are optional per request: a flow that interleaves
-    # CLI and HTTP (mcp-auth grants a tool between two calls) expresses that here
-    # rather than needing its own bespoke suite.
-    # Every optional key is read with a default, so a request that needs none of
-    # them stays a five-key dict instead of carrying explicit nulls.
-    FOR    ${request}    IN    @{REQUESTS}
-        # `Evaluate`, not `Get From Dictionary ... default=`: the default has to be an
-        # empty SEQUENCE. A ${EMPTY} default is an empty string, and Run Documented
-        # Commands would fail iterating it with "not list or list-like" for every
-        # request that carries no commands, which is most of them.
-        ${commands}=    Evaluate    $request.get('commands', ())
-        Run Documented Commands    ${commands}    ${PROJECT}    cwd=${qs}[dir]
-        ${field}=       Get From Dictionary    ${request}    field          default=${NONE}
-        # POST-only on purpose: every documented agent trigger is a POST. A
-        # documented GET belongs in `GET And Expect` from quickstart.resource, and
-        # a suite that needs one should branch on ${request}[method] here.
-        Should Be Equal    ${request}[method]    POST
-        ...    msg=Only POST requests are handled here; use GET And Expect for a documented GET.
-        POST And Expect Field    ${request}[port]    ${request}[path]    ${request}[payload]
-        ...    ${request}[status]    ${field}
-        ${marker}=      Get From Dictionary    ${request}    log_marker     default=${NONE}
-        IF    $marker is not None
-            Wait Until Log Contains    ${log}    ${marker}
-        END
-    END
+    # README "### 2. Trigger the Agent". One documented call, and it never
+    # returns: `step_two_compare` calls `Runtime.getRuntime().halt(1)`, so the
+    # JVM dies mid-request and the client sees `RemoteDisconnected`. The README
+    # says so in as many words -- "The process exits -- this is expected. (The
+    # `curl` call does not return a result: the app died mid-request.)" -- which
+    # is why the crash is asserted here rather than treated as a failure.
+    #
+    # The call's own outcome proves nothing, so it is ignored. The markers and
+    # the port check below are the assertions.
+    ${request}=     Get From List    ${REQUESTS}    0
+    Should Be Equal    ${request}[method]    POST
+    ...    msg=Only POST is handled here; use GET And Expect for a documented GET.
+    Should Be Equal    ${request}[status]    ${NONE}
+    ...    msg=This call cannot return a status: the JVM halts mid-request. A number here asserts something unreachable.
+    Run Keyword And Ignore Error
+    ...    POST    http://localhost:${request}[port]${request}[path]
+    ...    json=${request}[payload]    timeout=120
+
+    # TOOL 1 finished before the crash, so the workflow has something for the
+    # documented "## Crash Recovery" resume to pick up, and TOOL 2 started, so
+    # the process died where the README says it does rather than somewhere else.
+    Wait Until Log Contains     ${log}    ${STEP1_DONE_MARKER}    timeout=120s
+    Wait Until Log Contains     ${log}    ${STEP2_MARKER}         timeout=60s
+
+    # The assertion that the process really died. `halt()` skips shutdown hooks
+    # and prints nothing, so there is no log line to wait for: a closed port is
+    # the only evidence. Not the shared `App Port Is Closed`, which does GET /
+    # and passes on any non-2xx -- this app maps no GET route, so a live app
+    # answers 404 and that keyword would pass against a process that never
+    # crashed.
+    Wait Until Keyword Succeeds    30s    2s    Port Refuses Connections    ${APP_PORT}
 
 *** Keywords ***
+Port Refuses Connections
+    [Documentation]    Succeed only when a TCP connect to ${port} is REFUSED, which is
+    ...    what a port with no listener does. A timeout or any other error fails, so
+    ...    the gate cannot pass on something other than a dead process.
+    ...    (Same keyword as in agents/microsoft-dotnet/tests/quickstart.robot.)
+    [Arguments]    ${port}
+    ${status}    ${message}=    Run Keyword And Ignore Error
+    ...    Evaluate    socket.create_connection(('localhost', ${port}), timeout=3).close()    modules=socket
+    Should Be Equal    ${status}    FAIL
+    ...    msg=Port ${port} accepted a connection, so the app did not die
+    Should Contain    ${message}    ConnectionRefusedError
+    ...    msg=Port ${port} did not refuse the connection (needed a refusal, got: ${message})
+
 Clean Up Quickstart
     [Documentation]    Stop the apps, then run whatever cleanup the README
     ...    documents. `Stop Quickstart` also calls `diagrid dev stop`, which
