@@ -56,7 +56,7 @@ The expected output contains the name of the organization, your user name, and t
 Clone the quickstart code from GitHub:
 
 ```bash
-git clone https://github.com/diagridio/catalyst-quickstarts.git diagrid-quickstarts
+git clone https://github.com/diagrid-labs/diagrid-quickstarts.git diagrid-quickstarts
 ```
 
 Navigate to the quickstart directory:
