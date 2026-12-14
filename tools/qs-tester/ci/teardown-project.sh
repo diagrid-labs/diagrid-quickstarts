@@ -38,10 +38,27 @@ echo "Deleting project $PROJECT"
 out="$(diagrid project delete "$PROJECT" --yes 2>&1)" || true
 printf '%s\n' "$out"
 
-# Deletion can be asynchronous, so give it a couple of minutes to disappear. A
-# reported failure is final, so it gets one check instead of the full wait.
+# Two outcomes have to be told apart here, and only one of them is a failure.
+#
+# A refusal is final: "Failed to delete project ...: forbidden request" means
+# the key cannot delete projects, so nothing downstream will clean this up
+# either. That gets one check and a red step.
+#
+# An accepted delete that has not finished yet is a platform delay, not a test
+# result. Deletion is asynchronous, and a project holding an MCP server has
+# outlived even a ten-minute wait (run 48849626881, where the suite itself had
+# already passed: 1 test, 1 passed, 0 failed). Failing the job for that reports
+# someone else's latency as a broken quickstart, and no wait long enough to be
+# safe is short enough to be worth paying for on every leg.
+#
+# Real leaks are still caught. reap-orphans.sh deletes every qs-ci-* project
+# older than six hours on the nightly run and exits 1 if any survives, which is
+# the right place for a leak to surface: once, loudly, not once per leg.
+refused=0
+case "$out" in *"Failed to delete"*) refused=1 ;; esac
+
 tries=24
-case "$out" in *"Failed to delete"*) tries=1 ;; esac
+[ "$refused" -eq 1 ] && tries=1
 for _ in $(seq 1 "$tries"); do
   if ! diagrid project get "$PROJECT" >/dev/null 2>&1; then
     echo "Deleted $PROJECT"
@@ -50,10 +67,14 @@ for _ in $(seq 1 "$tries"); do
   sleep 5
 done
 
-# Fail the step on purpose. A leaked project costs money and counts against the
-# org's project limit, and a warning on a green job is never read. A red step
-# also makes the `report` job open its issue.
-echo "::error::Project $PROJECT still exists after delete. If the delete said" \
-  "'forbidden request', the DIAGRID_API_KEY used by CI lacks permission to" \
-  "delete projects. reap-orphans.sh will retry, but only with a key that can." >&2
-exit 1
+if [ "$refused" -eq 1 ]; then
+  echo "::error::Delete of $PROJECT was refused and the project still exists." \
+    "The DIAGRID_API_KEY used by CI lacks permission to delete projects, so" \
+    "reap-orphans.sh cannot clean it up either." >&2
+  exit 1
+fi
+
+echo "::warning::Delete of $PROJECT was accepted but the project is still" \
+  "present two minutes later. reap-orphans.sh removes it on the nightly run" \
+  "if it outlives six hours."
+exit 0
