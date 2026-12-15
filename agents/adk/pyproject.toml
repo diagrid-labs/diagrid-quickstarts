@@ -3,10 +3,10 @@ name = "adk-agent"
 version = "0.1.0"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    "diagrid[adk]==0.5.0",
+    "diagrid[adk]==0.6.0",
     "litellm==1.100.4",
-    "fastapi==0.136.1",
-    "uvicorn[standard]==0.46.0",
+    "fastapi==0.168.0",
+    "uvicorn[standard]==0.56.0",
 ]
 
 [tool.uv]
