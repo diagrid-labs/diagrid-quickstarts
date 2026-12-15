@@ -146,7 +146,17 @@ _COMPOUND_FLAG_TOKEN = re.compile(r"^--[A-Za-z]+(?:-[A-Za-z]+)+$")
 # backslash escape so it doesn't stop at an escaped quote character. Used to
 # find a `diagrid` command written as a data-module string, e.g. `python`'s
 # `COMMANDS = ("diagrid ...",)`.
-_QUOTED_STRING = re.compile(r'(["\'])((?:\\.|(?!\1).)*)\1')
+#
+# The two branches must not overlap. Written as `\\.|(?!\1).`, a backslash is
+# matched by both, so a span that never closes can be split exponentially many
+# ways and the match takes exponential time: a line of `"` followed by 30
+# repetitions of `\a` is minutes of backtracking (CodeQL py/redos). Excluding
+# the backslash from the second branch makes the parse unique. `[^\\\n]`
+# rather than `[^\\]` because a negated class matches a newline and `.` does
+# not: the content of one literal stays on one line, as before. The optional
+# trailing backslash keeps the one case the loop can no longer reach, a span
+# ending in a lone backslash, as in `"abc\"`.
+_QUOTED_STRING = re.compile(r'(["\'])((?:\\.|(?!\1)[^\\\n])*(?:\\)?)\1')
 
 # Sanctioned exceptions: commands CI actually runs that no README will ever
 # document, because the design deliberately deviates from the README for a
