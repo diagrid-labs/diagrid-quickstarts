@@ -13,6 +13,6 @@ package = false
 # The diagrid and dapr-agents SDKs import LoggingHandler from
 # opentelemetry.sdk._logs, which opentelemetry-sdk 1.46.0 removed. Cap below it
 # until they move to the new import; 1.46.1 breaks every agent quickstart at
-# import time. 1.45.2 is the newest release that still exports LoggingHandler,
-# and it is also the version the open opentelemetry advisories ask for.
+# import time. The 1.45 line still exports it, and 1.45.3, which these locks
+# resolve to, is above what the open opentelemetry advisories ask for.
 constraint-dependencies = ["opentelemetry-sdk<1.46"]
