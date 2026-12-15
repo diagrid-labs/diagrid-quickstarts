@@ -97,22 +97,27 @@ updates:
         update-types:
           - "version-update:semver-major"
     groups:
-      # Minor and patch image bumps across all quickstarts in one pull request.
-      docker-minor-patch:
-        applies-to: version-updates
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
-      # Major image bumps (for example a new Java, .NET or Node release) in a
-      # separate pull request, because they are more likely to break a build.
+      # Major image bumps (for example a new Java or Node release) in a separate
+      # pull request, because they are more likely to break a build. This group
+      # is first on purpose: an image joins the first group it matches.
       docker-major:
         applies-to: version-updates
         patterns:
           - "*"
         update-types:
           - "major"
+      # Everything else in one pull request: minor and patch bumps, and the
+      # digest refreshes of an unchanged tag that carry most base-image
+      # patching. This group has no update-types filter on purpose. That key
+      # takes only major, minor and patch, and a digest refresh has no semver
+      # type, so a filtered group never matches one: it falls out of every
+      # group and Dependabot opens one pull request per directory instead.
+      # That is what produced eight pull requests for a single dotnet/sdk
+      # digest on 15 December.
+      docker-non-major:
+        applies-to: version-updates
+        patterns:
+          - "*"
 
   # One entry for every directory with a uv.lock manifest. Add new
   # quickstart directories here.
