@@ -3,9 +3,9 @@ name = "pubsub-python-publisher"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "dapr==1.17.0",
+    "dapr==1.19.1",
     "fastapi==0.135.1",
-    "grpcio==1.83.0",
+    "grpcio==1.86.0",
     "pydantic==2.12.0",
     "uvicorn==0.37.0",
 ]
