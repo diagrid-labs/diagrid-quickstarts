@@ -157,12 +157,18 @@ def test_returned_messages_are_not_the_stored_fields(model):
     # BaseChatModel stamps an id onto the stored field itself, so every call for
     # the life of the process hands back the same id and add_messages replaces
     # rather than appends.
+    #
+    # The check is that the stored id does not move, not that it is unset:
+    # langchain-core 1.9 gives every message an "lc_" id when it is constructed,
+    # so first_turn already carries one before any call is made.
+    stored_id = model.first_turn.id
     first = model.invoke([HumanMessage(content="Is the Grand Ballroom free?")])
     second = model.invoke([HumanMessage(content="Is the Grand Ballroom free?")])
 
     assert first.id is not None, "BaseChatModel is expected to stamp an id"
     assert first.id != second.id, "two invocations returned the same message id"
-    assert model.first_turn.id is None, "the stored first_turn was mutated in place"
+    assert model.first_turn.id == stored_id, "the stored first_turn was mutated in place"
+    assert first.id != model.first_turn.id, "the stored first_turn was handed out, not a copy"
 
 
 def test_bind_tools_returns_the_same_model(model):
