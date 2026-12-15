@@ -13,4 +13,7 @@ package = false
 # litellm 1.92+ ships Linux-only wheels with a Rust extension, forcing a
 # source build (Rust + MSVC) on Windows/macOS. Cap below 1.92 so uv installs
 # the pure-Python wheel (1.91.4). crewai only requires litellm>=1.74.9.
-constraint-dependencies = ["litellm<1.92"]
+# The diagrid SDK imports LoggingHandler from opentelemetry.sdk._logs, which
+# opentelemetry-sdk 1.46.0 removed. The 1.45 line still exports it, and 1.45.3,
+# which this lock resolves to, is above what the open advisories ask for.
+constraint-dependencies = ["litellm<1.92", "opentelemetry-sdk<1.46"]
