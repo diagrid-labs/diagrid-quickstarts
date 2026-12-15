@@ -1,6 +1,13 @@
 from pathlib import Path
 
-from check_skill_docs import _SANCTIONED_EXCEPTIONS, check, mask_project_name
+import time
+
+from check_skill_docs import (
+    _QUOTED_STRING,
+    _SANCTIONED_EXCEPTIONS,
+    check,
+    mask_project_name,
+)
 
 READMES = {
     "agents/langgraph/README.md": """\
@@ -456,3 +463,40 @@ diagrid mcp grant --caller x --tool add
 ```
 """)
     assert check(skill, root) == []
+
+
+def test_the_quoted_string_pattern_does_not_backtrack_exponentially():
+    # The two branches of the content loop must stay disjoint. While a backslash
+    # was matched by both, an unterminated literal could be split exponentially
+    # many ways, and the engine tried all of them before giving up: 22 of these
+    # pairs took 0.6s, and each further pair doubled it.
+    #
+    # 26 pairs is the size that makes the difference unmissable, seconds against
+    # microseconds, while still finishing if the fix is ever undone, so a
+    # regression fails this test rather than hanging the job.
+    unterminated = '"' + "\\a" * 26
+
+    started = time.perf_counter()
+    assert _QUOTED_STRING.search(unterminated) is None
+    assert time.perf_counter() - started < 0.5
+
+
+def test_the_quoted_string_pattern_still_reads_the_literals_it_is_for():
+    # The shapes the pattern exists to read, and the escape handling its
+    # comment promises, pinned so a future rewrite cannot quietly drop one.
+    def content(text):
+        return [m.group(2) for m in _QUOTED_STRING.finditer(text)]
+
+    assert content('COMMANDS = ("diagrid agent create x --wait",)') == [
+        "diagrid agent create x --wait"
+    ]
+    assert content("""'diagrid login --api-key "$KEY"'""") == [
+        'diagrid login --api-key "$KEY"'
+    ]
+    # An escaped quote does not end the literal.
+    assert content(r'"diagrid login --api-key \"$KEY\""') == [
+        r'diagrid login --api-key \"$KEY\"'
+    ]
+    # A literal stays on its own line: an unterminated one does not swallow the
+    # next line looking for a close.
+    assert content('"unterminated\nand = "then"') == ["then"]
