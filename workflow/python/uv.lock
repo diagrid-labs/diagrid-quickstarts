@@ -229,7 +229,7 @@ wheels = [
 
 [[package]]
 name = "dapr"
-version = "1.18.0"
+version = "1.19.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -240,18 +240,7 @@ dependencies = [
     { name = "typing-extensions" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f1/94/d981426db04d49b1b3d186e51e4f6744911520fd9ce62f6bfa3d195945be/dapr-1.18.0-py3-none-any.whl", hash = "sha256:933502f853589904ffa20805523a9679934d3d30cde289d25da61e529de70e00", size = 252058, upload-time = "2026-06-10T21:43:19.639Z" },
-]
-
-[[package]]
-name = "dapr-ext-workflow"
-version = "1.18.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "dapr" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/80/bc/85c8f1931f7c6c3136514116821607eaece2fcc4e1c358710b3db45f35e5/dapr_ext_workflow-1.18.0-py3-none-any.whl", hash = "sha256:25ed8c97522888ee10fa029cf328cf21f2a026922cfd1e3658d13bff6fe388fb", size = 152242, upload-time = "2026-06-10T21:43:22.576Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/98/b64882c6aca2ad136849f69a03beec61694886c94050d1f15a6cb04da828/dapr-1.19.1-py3-none-any.whl", hash = "sha256:2e788b63c05d7b06d5a3d74a66fcdba0ea28500160276900724d1325330d7fc4", size = 625451, upload-time = "2026-12-14T21:47:34.626Z" },
 ]
 
 [[package]]
@@ -804,7 +793,6 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "dapr" },
-    { name = "dapr-ext-workflow" },
     { name = "fastapi" },
     { name = "pydantic" },
     { name = "uvicorn" },
@@ -812,8 +800,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "dapr", specifier = "==1.18.0" },
-    { name = "dapr-ext-workflow", specifier = "==1.18.0" },
+    { name = "dapr", extras = ["workflow"], specifier = "==1.19.1" },
     { name = "fastapi", specifier = "==0.135.1" },
     { name = "pydantic", specifier = "==2.12.0" },
     { name = "uvicorn", specifier = "==0.37.0" },
