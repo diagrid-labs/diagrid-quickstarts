@@ -88,6 +88,14 @@ updates:
       - "/workflow/python"
     schedule:
       interval: weekly
+    # The C# quickstarts stay on .NET 10 until we move them ourselves. Patch
+    # and digest refreshes of the 10.0 images still come through; the jump to
+    # 11.0 does not. Drop this block when the quickstarts move to the next
+    # .NET release.
+    ignore:
+      - dependency-name: "dotnet/*"
+        update-types:
+          - "version-update:semver-major"
     groups:
       # Minor and patch image bumps across all quickstarts in one pull request.
       docker-minor-patch:
