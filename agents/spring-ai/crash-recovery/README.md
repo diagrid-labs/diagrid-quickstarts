@@ -21,7 +21,7 @@ booking), and a caller-owned instance id is what makes a retry safe.
 
 ## Prerequisites
 
-1. [Diagrid CLI](https://docs.diagrid.io/catalyst/references/cli-reference/overview) installed
+1. [Diagrid CLI](https://docs.diagrid.io/references/diagrid/diagrid-cli-intro/) installed
 2. [JDK 21](https://adoptium.net/) or later, and [Maven 3.9+](https://maven.apache.org/download.cgi)
 3. *(Optional)* An [OpenAI API key](https://platform.openai.com/api-keys), only if you want to run
    against a real model provider instead of the offline one

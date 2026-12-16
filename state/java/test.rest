@@ -1,6 +1,6 @@
 ### State API Test Suite
 ### Based on Diagrid State Quickstart
-### https://docs.diagrid.io/catalyst/quickstart/state
+### https://docs.diagrid.io/getting-started/quickstarts/dapr-apis/state
 
 ### Health Check
 GET http://localhost:5001/

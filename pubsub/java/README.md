@@ -1,6 +1,6 @@
 # Quickstart: Publish/Subscribe (Java)
 
-In this quickstart, you'll run a publisher and subscriber application on [Diagrid Cloud](https://docs.diagrid.io/operate/hosting/catalyst-cloud). You will learn how to:
+In this quickstart, you'll run a publisher and subscriber application on [Diagrid Cloud](https://docs.diagrid.io/operate/hosting/diagrid-cloud). You will learn how to:
 
 - Provision a Diagrid project with a managed message broker using the Diagrid CLI.
 - Publish messages to a topic and receive them in a subscriber application using the Dapr Pub/Sub API.
@@ -28,7 +28,7 @@ flowchart LR
 
 Before you proceed, ensure you have the following prerequisites installed.
 
-- [Diagrid account](https://catalyst.diagrid.io/)
+- [Diagrid account](https://console.diagrid.io/)
 - [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli)
 - [Git](https://git-scm.com/downloads)
 - Java 17+: [OracleJDK](https://www.oracle.com/java/technologies/downloads/) or [OpenJDK](https://jdk.java.net/)
@@ -124,7 +124,7 @@ In the `diagrid dev run` terminal, the publisher app logs should indicate a mess
 
 ### 6.2 View in the Diagrid Console
 
-Open the [Diagrid Console](https://catalyst.diagrid.io/pub-sub/pubsub) and navigate to the Pub/Sub topic explorer (Resources > Managed Pub/Sub). When the `Pending Message Count` for the `orders` topic reaches 0, the subscriber app has successfully processed all messages.
+Open the [Diagrid Console](https://console.diagrid.io/pub-sub/pubsub) and navigate to the Pub/Sub topic explorer (Resources > Managed Pub/Sub). When the `Pending Message Count` for the `orders` topic reaches 0, the subscriber app has successfully processed all messages.
 
 ## 7. Clean Up
 

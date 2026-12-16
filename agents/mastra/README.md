@@ -21,7 +21,7 @@ This quickstart demonstrates how to run a [Mastra](https://mastra.ai) agent as a
 
 ## Prerequisites
 
-1. A [Diagrid account](https://catalyst.diagrid.io/)
+1. A [Diagrid account](https://console.diagrid.io/)
 2. [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli) installed
 3. [Node.js 22.13 or newer](https://nodejs.org/en/)
 4. An [OpenAI API key](https://platform.openai.com/api-keys)
@@ -111,7 +111,7 @@ Runtime shut down.
 
 ### 2. Inspecting the Results in Diagrid
 
-Open the [Diagrid Console](https://catalyst.diagrid.io/agents) in your browser and navigate to Agents > sre-agent. Then select the most recent agent workflow run to view output.
+Open the [Diagrid Console](https://console.diagrid.io/agents) in your browser and navigate to Agents > sre-agent. Then select the most recent agent workflow run to view output.
 
 ## Crash Recovery Test With Diagrid
 

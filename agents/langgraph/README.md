@@ -13,7 +13,7 @@ This quickstart demonstrates how to run a LangGraph graph as a durable Dapr Work
 
 ## Prerequisites
 
-1. A [Diagrid account](https://catalyst.diagrid.io/)
+1. A [Diagrid account](https://console.diagrid.io/)
 2. [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli) installed
 3. [Python 3.11–3.13](https://www.python.org/downloads/)
 4. [uv](https://docs.astral.sh/uv/getting-started/installation/) installed
@@ -143,7 +143,7 @@ its exact contents vary with the model:
 
 ### 3. Inspecting the Results in Diagrid
 
-Open the [Diagrid Console](https://catalyst.diagrid.io/agents) in your browser and navigate to Agents > schedule-planner. Then select the most recent agent workflow run to view output.
+Open the [Diagrid Console](https://console.diagrid.io/agents) in your browser and navigate to Agents > schedule-planner. Then select the most recent agent workflow run to view output.
 
 ## Crash Recovery Test With Diagrid
 

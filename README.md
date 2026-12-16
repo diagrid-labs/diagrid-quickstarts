@@ -16,7 +16,7 @@ Each quickstart's README lists the language toolchain it needs. All of them need
    curl -sL https://downloads.diagrid.io/cli/install.sh | bash
    ```
 
-2. **Sign up for Diagrid** at [catalyst.diagrid.io](https://catalyst.diagrid.io/). Diagrid has a permanent free tier.
+2. **Sign up for Diagrid** at [console.diagrid.io](https://console.diagrid.io/). Diagrid has a permanent free tier.
 
 3. **Log in** from your terminal:
 

@@ -1,6 +1,6 @@
 ### PubSub API Test Suite
 ### Based on Diagrid PubSub Quickstart
-### https://docs.diagrid.io/catalyst/quickstart/pubsub
+### https://docs.diagrid.io/getting-started/quickstarts/dapr-apis/pubsub
 
 ### Health Check
 GET http://localhost:5001/

@@ -1,6 +1,6 @@
 # Quickstart: Migrate from Dapr OSS to Diagrid
 
-In this quickstart, you run a Go application on Dapr open source in a local Kubernetes cluster, then move it to [Diagrid](https://docs.diagrid.io/dapr-open-source/migrate-to-catalyst) with the Diagrid Kubernetes operator. You will learn how to:
+In this quickstart, you run a Go application on Dapr open source in a local Kubernetes cluster, then move it to [Diagrid](https://docs.diagrid.io/dapr-open-source/migrate-to-diagrid) with the Diagrid Kubernetes operator. You will learn how to:
 
 - Check a Dapr OSS namespace for Diagrid compatibility.
 - Install the Diagrid Kubernetes operator and migrate the namespace with one command.
@@ -40,7 +40,7 @@ flowchart LR
 
 ## 1. Prerequisites
 
-- [Diagrid account](https://catalyst.diagrid.io/)
+- [Diagrid account](https://console.diagrid.io/)
 - [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli) v1.105.0 or later
 - [Docker](https://docs.docker.com/get-docker/), [kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) and [kubectl](https://kubernetes.io/docs/tasks/tools/)
 - [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/)
@@ -169,7 +169,7 @@ kubectl -n catalyst-demo logs deploy/checkout -c checkout
 kubectl -n catalyst-demo logs deploy/inventory -c inventory
 ```
 
-You see the same log lines as in step 4. Open the `migration-quickstart` project in the [Diagrid Console](https://catalyst.diagrid.io/) to see the two App IDs, the components and the workflow run.
+You see the same log lines as in step 4. Open the `migration-quickstart` project in the [Diagrid Console](https://console.diagrid.io/) to see the two App IDs, the components and the workflow run.
 
 ## 9. Cut over
 
@@ -192,6 +192,6 @@ Deleting the `catalyst-demo` namespace while the operator runs also deletes the 
 
 ## Next steps
 
-- [Use Diagrid with your existing Dapr setup](https://docs.diagrid.io/dapr-open-source/migrate-to-catalyst)
-- [Migrate with the Diagrid Kubernetes operator](https://docs.diagrid.io/dapr-open-source/migrate-to-catalyst/kubernetes-operator)
-- [Cut over and decommission Dapr OSS](https://docs.diagrid.io/dapr-open-source/migrate-to-catalyst/cut-over)
+- [Use Diagrid with your existing Dapr setup](https://docs.diagrid.io/dapr-open-source/migrate-to-diagrid)
+- [Migrate with the Diagrid Kubernetes operator](https://docs.diagrid.io/dapr-open-source/migrate-to-diagrid/kubernetes-operator)
+- [Cut over and decommission Dapr OSS](https://docs.diagrid.io/dapr-open-source/migrate-to-diagrid/cut-over)

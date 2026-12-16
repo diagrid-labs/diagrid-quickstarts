@@ -1,6 +1,6 @@
 ### Workflow API Test Suite
 ### Based on Diagrid Workflow Quickstart
-### https://docs.diagrid.io/catalyst/quickstart/workflow
+### https://docs.diagrid.io/getting-started/quickstarts/workflow
 
 ### Health Check
 GET http://localhost:5001/

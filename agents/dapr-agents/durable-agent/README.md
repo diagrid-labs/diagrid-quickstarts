@@ -13,7 +13,7 @@ This quickstart demonstrates how to build a durable agent using [Dapr Agents](ht
 
 ## Prerequisites
 
-1. A [Diagrid account](https://catalyst.diagrid.io/)
+1. A [Diagrid account](https://console.diagrid.io/)
 2. [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli) installed
 3. [Python 3.11–3.13](https://www.python.org/downloads/)
 4. [uv](https://docs.astral.sh/uv/getting-started/installation/) installed
@@ -99,7 +99,7 @@ The agent will:
 
 ### 3. Inspecting the Results in Diagrid
 
-Open the [Diagrid Console](https://catalyst.diagrid.io/agents) in your browser and navigate to Agents > invitations-manager. Then select the most recent agent workflow run to view output.
+Open the [Diagrid Console](https://console.diagrid.io/agents) in your browser and navigate to Agents > invitations-manager. Then select the most recent agent workflow run to view output.
 
 ## Part of the Event Planning Team
 
