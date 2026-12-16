@@ -1,14 +1,12 @@
 from dataclasses import dataclass
 from typing import Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 class OrderPayload(BaseModel):
+    model_config = ConfigDict(populate_by_name=True, from_attributes=True)
+
     name: str
     quantity: int
-
-    class Config:
-        populate_by_name = True
-        from_attributes = True
 
 @dataclass
 class InventoryItem:
@@ -71,8 +69,8 @@ class CrashRunRequest(BaseModel):
 
     id: Optional[str] = None
     reference: str = "ABC123"
-    # Seconds after scheduling at which the app kills ITSELF, so the crash needs neither a
-    # second caller nor a human racing the slow activity's window.
+    # Seconds into the slow activity at which the app kills ITSELF, so the crash needs neither
+    # a second caller nor a human racing the slow activity's window.
     #
     # Optional, and absent means today's behaviour exactly: nothing is armed and you crash
     # the app yourself with POST /crash/kill from another terminal. Ignored when this call

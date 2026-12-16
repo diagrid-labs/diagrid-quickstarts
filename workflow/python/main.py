@@ -11,9 +11,13 @@ Workflow Steps:
 4. Update inventory after successful payment
 5. Notify user of completion
 
+The app also registers two more workflows: crash_recovery_workflow (workflow.py,
+README section 7) and expense_approval_workflow (approval.py, README section 8).
+
 For more information, visit: https://docs.diagrid.io/getting-started/quickstarts/workflow
 """
 
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse, Response
 import json
@@ -23,29 +27,52 @@ import time
 import uvicorn
 import uuid
 from dapr.ext.workflow import WorkflowRuntime, DaprWorkflowClient
+from dapr.ext.workflow.logger import LoggerOptions
 from workflow import order_processing_workflow, notify_activity, reserve_inventory_activity, process_payment_activity, update_inventory_activity, crash_recovery_workflow, commit_reservation_activity, note_self_kill
+from approval import expense_approval_workflow, fetch_exchange_rate_activity
 from model import OrderPayload, CrashRunRequest
 
-app = FastAPI()
-
+# The one place this app configures logging. Every module gets its logger with
+# logging.getLogger(__name__) and does not configure logging itself.
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+# By default the workflow SDK adds its own console handler to its loggers, and its
+# records also go to the root handler above, so each SDK line prints twice. With a
+# NullHandler, the SDK records go only to the root handler and print once.
+sdk_logger_options = LoggerOptions(log_handler=logging.NullHandler())
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    # Stop the workflow worker when the app stops (Ctrl+C). The worker thread is not a
+    # daemon thread, so without this the process stays up after Uvicorn stops.
+    logger.info("Stopping workflow runtime...")
+    workflow_runtime.shutdown()
+    workflow_client.close()
+
+app = FastAPI(lifespan=lifespan)
+
 logger.info("Starting workflow runtime...")
 
-# Initialize and configure the Dapr workflow runtime
-workflow_runtime = WorkflowRuntime()
+# Initialize and configure the Dapr workflow runtime.
+# register_workflow(fn) registers a workflow under its function name. That is the name
+# you give `diagrid workflow start`, and the app log prints it at startup:
+#   INFO:WorkflowRuntime:Registering workflow 'expense_approval_workflow' with runtime
+workflow_runtime = WorkflowRuntime(logger_options=sdk_logger_options)
 workflow_runtime.register_workflow(order_processing_workflow)
 workflow_runtime.register_workflow(crash_recovery_workflow)
+workflow_runtime.register_workflow(expense_approval_workflow)
 workflow_runtime.register_activity(notify_activity)
 workflow_runtime.register_activity(reserve_inventory_activity)
 workflow_runtime.register_activity(process_payment_activity)
 workflow_runtime.register_activity(update_inventory_activity)
 workflow_runtime.register_activity(commit_reservation_activity)
+workflow_runtime.register_activity(fetch_exchange_rate_activity)
 workflow_runtime.start()
 
 # Initialize the Dapr workflow client for API operations
-workflow_client = DaprWorkflowClient()
+workflow_client = DaprWorkflowClient(logger_options=sdk_logger_options)
 
 # Health check endpoint - verifies the service is running
 # GET /
@@ -59,14 +86,14 @@ async def read_root():
 # Start new workflow - creates and schedules a new order processing workflow
 # POST /workflow/start
 # Body: { "name": "Car", "quantity": 2 }
-# Returns: { "instance_id": "uuid" }
+# Returns: { "instanceId": "uuid" }
 @app.post("/workflow/start")
 def start_workflow(order: OrderPayload):
     try:
         instance_id = str(uuid.uuid4())
         logger.info(f"Starting workflow for order {instance_id}: {order.quantity} {order.name}")
         
-        workflow_client.schedule_new_workflow(workflow=order_processing_workflow, input=order.dict(), instance_id=instance_id)
+        workflow_client.schedule_new_workflow(workflow=order_processing_workflow, input=order.model_dump(), instance_id=instance_id)
         
         logger.info(f"Workflow execution started successfully for order {instance_id}")
         return {"instanceId": instance_id}
@@ -215,7 +242,7 @@ def crash_run(req: CrashRunRequest):
 # Simulate a crash: kill this process outright, like SIGKILL. Demo only.
 # POST /crash/kill
 # Returns: nothing. The process is gone before a response can be written, so the
-# caller sees a connection reset.
+# caller gets no response (curl prints "Empty reply from server").
 #
 # `async def`, unlike /crash/run above: os._exit needs no worker thread, and staying on the
 # event loop means this can never queue behind an in-flight /crash/run for a thread.

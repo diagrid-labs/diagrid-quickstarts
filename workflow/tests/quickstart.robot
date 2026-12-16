@@ -8,7 +8,7 @@ documents it.
 
 Completion is gated on the log marker `Order <id> has completed!`, not on the
 status JSON. Only the python README shows the status body, and what it shows is
-`"runtimeStatus":1` — a numeric enum — so a substring check for COMPLETED would
+`"runtimeStatus":2` — a numeric enum — so a substring check for COMPLETED would
 fail there and cannot be confirmed for the other three from any documented source.
 The notification messages, by contrast, are identical in all four languages and the
 completion one only fires after reserve-inventory, process-payment and
