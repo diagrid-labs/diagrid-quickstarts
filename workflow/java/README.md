@@ -1,6 +1,6 @@
 # Quickstart: Workflow (Java)
 
-In this quickstart, you'll run an order processing workflow on [Diagrid Cloud](https://docs.diagrid.io/operate/hosting/catalyst-cloud). You will learn how to:
+In this quickstart, you'll run an order processing workflow on [Diagrid Cloud](https://docs.diagrid.io/operate/hosting/diagrid-cloud). You will learn how to:
 
 - Provision a Diagrid project with a managed workflow engine using the Diagrid CLI.
 - Run a stateful, multi-step order workflow that chains inventory checking, payment processing, and notification activities.
@@ -28,7 +28,7 @@ flowchart LR
 
 Before you proceed, ensure you have the following prerequisites installed.
 
-- [Diagrid account](https://catalyst.diagrid.io/)
+- [Diagrid account](https://console.diagrid.io/)
 - [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli)
 - [Git](https://git-scm.com/downloads)
 - Java 17+: [OracleJDK](https://www.oracle.com/java/technologies/downloads/) or [OpenJDK](https://jdk.java.net/)
@@ -194,7 +194,7 @@ The response is the serialized Dapr `WorkflowInstanceStatus` for the instance, i
 
 ### 6.3 View in the Diagrid Console
 
-Open the [Workflow viewer](https://catalyst.diagrid.io/workflows/executions) in the Diagrid Console and select the workflow instance you just started to see a visual execution trace. The viewer displays each activity in sequence, its completion status, and the total workflow duration — useful for debugging long-running or failed executions.
+Open the [Workflow viewer](https://console.diagrid.io/workflows/executions) in the Diagrid Console and select the workflow instance you just started to see a visual execution trace. The viewer displays each activity in sequence, its completion status, and the total workflow duration — useful for debugging long-running or failed executions.
 
 ## 7. Recover from a crash
 
@@ -337,7 +337,7 @@ Send it while the slow activity is still re-running and it simply blocks until t
 
 ### 7.5 View in the Diagrid Console
 
-Open the [Workflow viewer](https://catalyst.diagrid.io/workflows/executions) and select the instance named `trip-42`. The trace shows one execution, not two, with the interrupted activity attempted twice and every other activity once.
+Open the [Workflow viewer](https://console.diagrid.io/workflows/executions) and select the instance named `trip-42`. The trace shows one execution, not two, with the interrupted activity attempted twice and every other activity once.
 
 > **The instance ID is a handle you own.** A durable activity is *at-least-once*, so make side-effecting work idempotent by keying off a business value, as `CommitReservationActivity` keys its confirmation code off the booking reference. To run the demo again, pick a new ID: this one now names a finished run, and re-issuing it would only attach to that.
 

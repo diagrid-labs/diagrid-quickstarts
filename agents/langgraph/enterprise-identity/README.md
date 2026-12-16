@@ -31,7 +31,7 @@ The difference matters. With inbound alone, the agent knows you are Alice and th
 
 ## Prerequisites
 
-1. [Diagrid CLI](https://docs.diagrid.io/references/catalyst/catalyst-cli-intro/) installed
+1. [Diagrid CLI](https://docs.diagrid.io/references/diagrid/diagrid-cli-intro/) installed
 2. [Python 3.11-3.13](https://www.python.org/downloads/)
 3. [uv](https://docs.astral.sh/uv/getting-started/installation/) installed
 

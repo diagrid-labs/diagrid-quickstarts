@@ -29,7 +29,7 @@ The difference matters. With inbound alone, the agent knows you are Alice and th
 
 ## Prerequisites
 
-1. [Diagrid CLI](https://docs.diagrid.io/references/catalyst/catalyst-cli-intro/) installed
+1. [Diagrid CLI](https://docs.diagrid.io/references/diagrid/diagrid-cli-intro/) installed
 2. [Go 1.26.4 or newer](https://go.dev/dl/)
 
 No LLM API key, and no identity provider of your own. The model is canned by default, and the last section runs the whole thing offline against a throwaway issuer.

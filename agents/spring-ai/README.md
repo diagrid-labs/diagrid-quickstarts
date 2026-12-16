@@ -33,7 +33,7 @@ them apart so that what each one buys is legible.
 
 ## Prerequisites
 
-1. A [Diagrid account](https://catalyst.diagrid.io/)
+1. A [Diagrid account](https://console.diagrid.io/)
 2. [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli) installed
 3. [JDK 21](https://adoptium.net/) or later, and [Maven 3.9+](https://maven.apache.org/download.cgi)
 4. An [OpenAI API key](https://platform.openai.com/api-keys), for **durable-memory** only.

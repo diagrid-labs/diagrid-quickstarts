@@ -1,6 +1,6 @@
 ### Invocation API Test Suite
 ### Based on Diagrid Invocation Quickstart
-### https://docs.diagrid.io/catalyst/quickstart/invocation
+### https://docs.diagrid.io/getting-started/quickstarts/dapr-apis/invocation
 
 ### Health Check
 GET http://localhost:5001/

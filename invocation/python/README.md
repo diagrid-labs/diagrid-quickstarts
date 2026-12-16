@@ -1,6 +1,6 @@
 # Quickstart: Service Invocation (Python)
 
-In this quickstart, you'll run a client and server application on [Diagrid Cloud](https://docs.diagrid.io/operate/hosting/catalyst-cloud). You will learn how to:
+In this quickstart, you'll run a client and server application on [Diagrid Cloud](https://docs.diagrid.io/operate/hosting/diagrid-cloud). You will learn how to:
 
 - Provision a Diagrid project with apps for two applications using the Diagrid CLI.
 - Invoke a remote service method from a client application using the Dapr Service Invocation API.
@@ -26,7 +26,7 @@ flowchart LR
 
 Before you proceed, ensure you have the following prerequisites installed.
 
-- [Diagrid account](https://catalyst.diagrid.io/)
+- [Diagrid account](https://console.diagrid.io/)
 - [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli)
 - [Git](https://git-scm.com/downloads)
 - [Python 3.12+](https://www.python.org/downloads/) & [uv](https://docs.astral.sh/uv/#installation)
@@ -121,7 +121,7 @@ In the `diagrid dev run` terminal, the server app logs should indicate the reque
 
 ### 6.2 View in the Diagrid Console
 
-Open the [Diagrid Console](https://catalyst.diagrid.io/call-graph) and navigate to the Topology section, which visualizes the communication between the `client` and `server` applications.
+Open the [Diagrid Console](https://console.diagrid.io/call-graph) and navigate to the Topology section, which visualizes the communication between the `client` and `server` applications.
 
 ## 7. Clean Up
 

@@ -13,7 +13,7 @@ This quickstart demonstrates how to run a [Claude Agent SDK](https://docs.claude
 
 ## Prerequisites
 
-1. A [Diagrid account](https://catalyst.diagrid.io/)
+1. A [Diagrid account](https://console.diagrid.io/)
 2. [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli) installed
 3. [Python 3.11–3.13](https://www.python.org/downloads/) (the Diagrid SDK does not yet support 3.14)
 4. [uv](https://docs.astral.sh/uv/getting-started/installation/) installed
@@ -105,7 +105,7 @@ The agent will:
 
 ### 3. Inspecting the Results in Diagrid
 
-Open the [Diagrid Console](https://catalyst.diagrid.io/agents) in your browser and navigate to Agents > photography-planner. Then select the most recent agent workflow run to view output.
+Open the [Diagrid Console](https://console.diagrid.io/agents) in your browser and navigate to Agents > photography-planner. Then select the most recent agent workflow run to view output.
 
 ## Crash Recovery Test With Diagrid
 

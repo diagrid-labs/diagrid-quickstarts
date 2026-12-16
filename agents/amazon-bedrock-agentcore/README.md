@@ -26,7 +26,7 @@ It is the code from the [Amazon Bedrock AgentCore quickstart](https://docs.diagr
 
 ## Prerequisites
 
-- A [Diagrid account](https://catalyst.diagrid.io/) and the [Diagrid CLI](https://docs.diagrid.io/getting-started/local-installation#diagrid-cli), version 1.146.0 or later
+- A [Diagrid account](https://console.diagrid.io/) and the [Diagrid CLI](https://docs.diagrid.io/getting-started/local-installation#diagrid-cli), version 1.146.0 or later
 - [Python 3.13](https://www.python.org/downloads/) and [uv](https://docs.astral.sh/uv/#installation)
 - An AWS account in a [region where AgentCore is available](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html), and the [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html). Locally the agent calls its model with your AWS CLI login, so that identity needs `bedrock:InvokeModelWithResponseStream` on the model. To deploy, it needs permission to create an ECR repository, a secret and a CloudFormation stack with an IAM role and an AgentCore Runtime
 - [Access to the Bedrock model](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html) you pick, in your region. The model must [support tool use](https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference-supported-models-features.html)

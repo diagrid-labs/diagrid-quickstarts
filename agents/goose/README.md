@@ -20,7 +20,7 @@ There are none to define. Goose ships its own developer tools and decides when t
 
 ## Prerequisites
 
-1. A [Diagrid account](https://catalyst.diagrid.io/)
+1. A [Diagrid account](https://console.diagrid.io/)
 2. [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli) installed
 3. [Rust 1.88 or newer](https://rustup.rs/) (check with `rustc --version`)
 4. The [Goose CLI](https://github.com/aaif-goose/goose), v1.54.0 (see [Install Goose](#install-goose))
@@ -154,7 +154,7 @@ Goose did real work, too: `RELEASE_NOTES.md` is in the `Workspace` directory, an
 
 ### 2. Inspecting the Results in Diagrid
 
-Open the [Diagrid Console](https://catalyst.diagrid.io/agents) in your browser and navigate to Agents > release-manager. Then select the most recent workflow run (`GooseAgentExecution`) to view each turn's input and output.
+Open the [Diagrid Console](https://console.diagrid.io/agents) in your browser and navigate to Agents > release-manager. Then select the most recent workflow run (`GooseAgentExecution`) to view each turn's input and output.
 
 ## Crash Recovery Test With Diagrid
 

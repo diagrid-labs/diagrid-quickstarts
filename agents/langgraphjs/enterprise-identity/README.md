@@ -29,7 +29,7 @@ With inbound alone the CRM cannot tell Alice from Bob, so it cannot apply Alice'
 
 ## Prerequisites
 
-1. [Diagrid CLI](https://docs.diagrid.io/references/catalyst/catalyst-cli-intro/) installed
+1. [Diagrid CLI](https://docs.diagrid.io/references/diagrid/diagrid-cli-intro/) installed
 2. [Node.js 22.13 or newer](https://nodejs.org/en/download)
 
 No LLM API key or identity provider needed. The last section runs the whole thing offline against a throwaway issuer.

@@ -1,6 +1,6 @@
 # Quickstart: Workflow (JavaScript)
 
-In this quickstart, you'll run an order processing workflow on [Diagrid Cloud](https://docs.diagrid.io/operate/hosting/catalyst-cloud). You will learn how to:
+In this quickstart, you'll run an order processing workflow on [Diagrid Cloud](https://docs.diagrid.io/operate/hosting/diagrid-cloud). You will learn how to:
 
 - Provision a Diagrid project with a managed workflow engine using the Diagrid CLI.
 - Run a stateful, multi-step order workflow that chains inventory checking, payment processing, and notification activities.
@@ -27,7 +27,7 @@ flowchart LR
 
 Before you proceed, ensure you have the following prerequisites installed.
 
-- [Diagrid account](https://catalyst.diagrid.io/)
+- [Diagrid account](https://console.diagrid.io/)
 - [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli)
 - [Git](https://git-scm.com/downloads)
 - [Node.JS LTS](https://nodejs.org/en/)
@@ -192,7 +192,7 @@ The response is the Dapr SDK's `WorkflowState` object for the instance, includin
 
 ### 6.3 View in the Diagrid Console
 
-Open the [Workflow viewer](https://catalyst.diagrid.io/workflows/executions) in the Diagrid Console and select the workflow instance you just started to see a visual execution trace. The viewer displays each activity in sequence, its completion status, and the total workflow duration — useful for debugging long-running or failed executions.
+Open the [Workflow viewer](https://console.diagrid.io/workflows/executions) in the Diagrid Console and select the workflow instance you just started to see a visual execution trace. The viewer displays each activity in sequence, its completion status, and the total workflow duration — useful for debugging long-running or failed executions.
 
 ## 7. Clean Up
 

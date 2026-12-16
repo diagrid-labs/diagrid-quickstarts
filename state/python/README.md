@@ -1,6 +1,6 @@
 # Quickstart: State Management (Python)
 
-In this quickstart, you'll run a stateful order application on [Diagrid Cloud](https://docs.diagrid.io/operate/hosting/catalyst-cloud). You will learn how to:
+In this quickstart, you'll run a stateful order application on [Diagrid Cloud](https://docs.diagrid.io/operate/hosting/diagrid-cloud). You will learn how to:
 
 - Provision a Diagrid project with a managed KV store using the Diagrid CLI.
 - Save and retrieve state items using the Dapr State API.
@@ -25,7 +25,7 @@ flowchart LR
 
 Before you proceed, ensure you have the following prerequisites installed.
 
-- [Diagrid account](https://catalyst.diagrid.io/)
+- [Diagrid account](https://console.diagrid.io/)
 - [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli)
 - [Git](https://git-scm.com/downloads)
 - [Python 3.12+](https://www.python.org/downloads/) & [uv](https://docs.astral.sh/uv/#installation)
@@ -146,7 +146,7 @@ This application stores the order as the string form of its model, so the retrie
 
 ### 6.3 View in the Diagrid Console
 
-Open the [KV Store data explorer](https://catalyst.diagrid.io/kv-store/kvstore) in the Diagrid Console (Resources > Managed KV store) and confirm the key-value pair saved by your application appears.
+Open the [KV Store data explorer](https://console.diagrid.io/kv-store/kvstore) in the Diagrid Console (Resources > Managed KV store) and confirm the key-value pair saved by your application appears.
 
 ## 7. Clean Up
 

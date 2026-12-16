@@ -15,7 +15,7 @@ The workflow acts as a customer support system that orchestrates two durable age
 
 Before you begin, ensure you have:
 
-1. [Diagrid CLI](https://docs.diagrid.io/references/catalyst/catalyst-cli-intro/) installed
+1. [Diagrid CLI](https://docs.diagrid.io/references/diagrid/diagrid-cli-intro/) installed
 2. [Python 3.11, 3.12, or 3.13](https://www.python.org/downloads/)
 3. [An OpenAI API key](https://platform.openai.com/api-keys)
 

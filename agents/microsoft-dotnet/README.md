@@ -13,7 +13,7 @@ This quickstart demonstrates how to run a Microsoft Agent Framework agent as a d
 
 ## Prerequisites
 
-1. A [Diagrid account](https://catalyst.diagrid.io/)
+1. A [Diagrid account](https://console.diagrid.io/)
 2. [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli) installed
 3. [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). The projects target `net10.0`. Run `dotnet --version` to check; it should print `10.x`.
 4. *(Optional)* An [OpenAI API key](https://platform.openai.com/api-keys), only if you want to run
@@ -242,7 +242,7 @@ The length of tool 2 is configurable through the `CRASH_DELAY_SECONDS` environme
 
 ### 4. Inspecting the Results in Diagrid
 
-Open the [Diagrid Console](https://catalyst.diagrid.io/agents) in your browser and navigate to Agents > event-planner. Then select the most recent agent workflow run to view output.
+Open the [Diagrid Console](https://console.diagrid.io/agents) in your browser and navigate to Agents > event-planner. Then select the most recent agent workflow run to view output.
 
 For a crash-recovery run you do not have to guess which one is yours: it is the execution named `gala-42`, or whatever ID you passed. The trace shows one execution, not two, with the interrupted tool attempted twice and every earlier activity once.
 

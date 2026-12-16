@@ -20,7 +20,7 @@ There is no durability code anywhere in it: adding the starter to the classpath 
 
 ## Prerequisites
 
-1. A [Diagrid account](https://catalyst.diagrid.io/)
+1. A [Diagrid account](https://console.diagrid.io/)
 2. [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli) installed
 3. [JDK 21](https://adoptium.net/) or later, and [Maven 3.9+](https://maven.apache.org/download.cgi)
 4. *(Optional)* An [OpenAI API key](https://platform.openai.com/api-keys), only if you want to run
