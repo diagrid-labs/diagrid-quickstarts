@@ -6,7 +6,7 @@ from dapr.ext.workflow import WorkflowActivityContext, DaprWorkflowContext
 from model import InventoryItem, InventoryRequest, InventoryResult, PaymentRequest, Notification, OrderResult, OrderPayload
 import time
 
-logging.basicConfig(level=logging.INFO)
+# Logging is configured once, in main.py. This module only gets its logger.
 logger = logging.getLogger(__name__)
 
 # Mocked inventory in memory
@@ -156,10 +156,15 @@ def crash_recovery_workflow(ctx: DaprWorkflowContext, reference: str):
     return confirmation
 
 def order_processing_workflow(ctx: DaprWorkflowContext, order: dict):
-    order_payload = OrderPayload.parse_obj(order)
+    order_payload = OrderPayload.model_validate(order)
     order_id = ctx.instance_id
 
-    logger.info(f"Order received: {order_payload}")
+    # The engine replays this function from the start after each activity completes,
+    # so code here runs more than once per order. Log only when the context is not
+    # replaying, or this line prints once for every replay. Activity code is not
+    # replayed, so the logs in the activities above need no guard.
+    if not ctx.is_replaying:
+        logger.info(f"Order received: {order_payload}")
 
     # Notify the user that an order has come through
     notification_message = f"Received order {order_id} for {order_payload.quantity} {order_payload.name}"
@@ -180,7 +185,8 @@ def order_processing_workflow(ctx: DaprWorkflowContext, order: dict):
     try:
         yield ctx.call_activity(update_inventory_activity, input=InventoryRequest(request_id=order_id, item_name=order_payload.name, quantity=order_payload.quantity))
     except Exception as e:
-        logger.error(f"Error updating inventory: {e}")
+        if not ctx.is_replaying:
+            logger.error(f"Error updating inventory: {e}")
         yield ctx.call_activity(notify_activity, input=Notification(message=f"Order {order_id} Failed! You are now getting a refund"))
         return OrderResult(processed=False, message="Order failed during inventory update")
 
