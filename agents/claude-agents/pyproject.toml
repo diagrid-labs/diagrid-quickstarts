@@ -3,11 +3,11 @@ name = "claude-agent"
 version = "0.1.0"
 requires-python = ">=3.11,<3.14"
 dependencies = [
-    "diagrid[claude-agents]==0.6.0",
-    "claude-agent-sdk==0.2.193",
+    "diagrid[claude-agents]==0.7.0",
+    "claude-agent-sdk==0.2.200",
     "anthropic==0.111.0",
-    "fastapi==0.168.0",
-    "uvicorn[standard]==0.56.0",
+    "fastapi==0.168.3",
+    "uvicorn[standard]==0.58.0",
 ]
 
 [tool.uv]
