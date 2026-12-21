@@ -3,9 +3,9 @@ name = "pydantic-ai-agent"
 version = "0.1.0"
 requires-python = ">=3.12,<3.14"
 dependencies = [
-    "diagrid[pydantic_ai]==0.6.0",
-    "fastapi==0.168.0",
-    "uvicorn[standard]==0.56.0",
+    "diagrid[pydantic_ai]==0.7.0",
+    "fastapi==0.168.3",
+    "uvicorn[standard]==0.58.0",
 ]
 
 [tool.uv]
