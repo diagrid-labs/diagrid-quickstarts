@@ -22,7 +22,7 @@ There are none to define. Goose ships its own developer tools and decides when t
 
 1. A [Diagrid account](https://console.diagrid.io/)
 2. [Diagrid CLI](https://docs.diagrid.io/getting-started/install-cli) installed
-3. [Rust 1.88 or newer](https://rustup.rs/) (check with `rustc --version`)
+3. [Rust 1.89 or newer](https://rustup.rs/) (check with `rustc --version`)
 4. The [Goose CLI](https://github.com/aaif-goose/goose), v1.54.0 (see [Install Goose](#install-goose))
 5. An [OpenAI API key](https://platform.openai.com/api-keys)
 
