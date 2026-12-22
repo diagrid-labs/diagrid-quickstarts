@@ -42,12 +42,13 @@ diagrid project create "$PROJECT" \
   --wait --use
 
 # --deploy-managed-kv provisions the project's single managed KV store, named
-# `kvstore`, which state/java expects. The other three state quickstarts default
-# to `statestore` -- that is a *component* name, not a second store: each
-# quickstart's dev config lists statestore.yaml under resourcesPaths, and
-# `diagrid dev run` creates a `statestore` component backed by the same managed
-# `kvstore` service. So no STATESTORE_NAME override is needed anywhere and each
-# language still exercises its own published default.
+# `kvstore`, and a component of the same name. The state quickstarts must not
+# use that component: a reader's project, created by `diagrid dev run`, does not
+# have it. All four default to `statestore` -- that is a *component* name, not a
+# second store: each quickstart's dev config lists statestore.yaml under
+# resourcesPaths, and `diagrid dev run` creates a `statestore` component backed
+# by the same managed `kvstore` service. So no STATESTORE_NAME override is needed
+# anywhere.
 #
 # Do NOT add `diagrid kv create statestore` here. Orgs are capped at one KV store
 # per project per region, so it fails with HTTP 400 ("reached the configured
