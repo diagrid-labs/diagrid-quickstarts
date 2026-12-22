@@ -78,7 +78,8 @@ cd diagrid-quickstarts\pubsub\csharp
 Install the dependencies for both the publisher and subscriber applications.
 
 ```bash
-dotnet restore ./publisher && dotnet restore ./subscriber
+dotnet restore ./publisher
+dotnet restore ./subscriber
 ```
 
 ## 5. Run the application with Diagrid Cloud
@@ -123,7 +124,7 @@ In the `diagrid dev run` terminal, the publisher app logs should indicate a mess
 
 ### 6.2 View in the Diagrid Console
 
-Open the [Diagrid Console](https://console.diagrid.io/pub-sub/pubsub) and navigate to the Pub/Sub topic explorer (Resources > Managed Pub/Sub). When the `Pending Message Count` for the `orders` topic reaches 0, the subscriber app has successfully processed all messages.
+Open the [Diagrid Console](https://console.diagrid.io/pub-sub/pubsub) and navigate to the Pub/Sub topic explorer (**Manage > Components**, then select `pubsub`). When the **Pending message count** for the `orders` topic reaches 0, the subscriber app has successfully processed all messages.
 
 ## 7. Clean Up
 

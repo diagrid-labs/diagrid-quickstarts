@@ -26,7 +26,7 @@ memory. Only a successful (re-attached) call completes the advisor chain and per
 ## Setup
 
 ```bash
-cd durable-memory
+cd agents/spring-ai/durable-memory
 mvn package -DskipTests
 
 export OPENAI_API_KEY="your-key-here"   # PowerShell: $env:OPENAI_API_KEY = "your-key-here"

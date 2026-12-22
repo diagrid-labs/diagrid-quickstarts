@@ -46,7 +46,7 @@ def customer_support_workflow(ctx: wf.DaprWorkflowContext, input_data: dict):
     issue = input_data.get("issue")
     triage_response = yield call_agent(
         ctx,
-        "triage_agent",
+        "triage-agent",
         input={
             "task": (
                 f"Customer: {name}. Issue: {issue}. "
@@ -62,7 +62,7 @@ def customer_support_workflow(ctx: wf.DaprWorkflowContext, input_data: dict):
 
     expert_response = yield call_agent(
         ctx,
-        "expert_agent",
+        "expert-agent",
         input={
             "task": (
                 f"Customer: {name}. Issue: {issue}. "

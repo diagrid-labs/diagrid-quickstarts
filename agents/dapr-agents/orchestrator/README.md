@@ -13,7 +13,7 @@ This quickstart demonstrates how to build an **orchestrator agent** using [Dapr 
 ## Prerequisites
 
 1. [Diagrid CLI](https://docs.diagrid.io/references/diagrid/diagrid-cli-intro/) installed
-2. [Python 3.11–3.13](https://www.python.org/downloads/)
+2. [Python 3.12–3.13](https://www.python.org/downloads/)
 3. [uv](https://docs.astral.sh/uv/getting-started/installation/) installed
 4. An [OpenAI API key](https://platform.openai.com/api-keys)
 5. An [Anthropic API key](https://console.anthropic.com/settings/keys) — only for the Claude photography agent
@@ -64,12 +64,26 @@ $env:ANTHROPIC_API_KEY = ""
 
 ## Running the Full Team
 
-The orchestrator requires the specialist agents to be running and registered. Use the combined dev file to start all 9 services at once:
+The orchestrator requires the specialist agents to be running and registered. Log in, then create a project and one agent for each app in `dev-multi-agent-orchestration.yaml`. `diagrid dev run` doesn't start without them:
 
 ```bash
-cd agents/dapr-agents/orchestrator
 diagrid login
-uv run diagrid dev run -f dev-multi-agent-orchestration.yaml
+diagrid project create multi-agent-orchestration --deploy-managed-kv --deploy-managed-pubsub --wait
+diagrid agent create entertainment-planner --project multi-agent-orchestration --wait
+diagrid agent create venue-scout --project multi-agent-orchestration --wait
+diagrid agent create invitations-manager --project multi-agent-orchestration --wait
+diagrid agent create event-coordinator --project multi-agent-orchestration --wait
+diagrid agent create schedule-planner --project multi-agent-orchestration --wait
+diagrid agent create catering-coordinator --project multi-agent-orchestration --wait
+diagrid agent create decoration-planner --project multi-agent-orchestration --wait
+diagrid agent create budget-planner --project multi-agent-orchestration --wait
+diagrid agent create photography-planner --project multi-agent-orchestration --wait
+```
+
+Use the combined dev file to start all 9 services at once:
+
+```bash
+uv run diagrid dev run -f dev-multi-agent-orchestration.yaml --project multi-agent-orchestration --approve
 ```
 
 This starts all agents on ports 8001-8009:

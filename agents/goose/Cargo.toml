@@ -2,8 +2,8 @@
 name = "goose-release-manager"
 version = "0.1.0"
 edition = "2021"
-# dapr 0.19.0, tonic 0.14 and agent-client-protocol 2.2 all require 1.88.
-rust-version = "1.88"
+# uuid 1.28.0 in Cargo.lock requires 1.89.
+rust-version = "1.89"
 description = "Goose release manager made durable with Diagrid"
 publish = false
 # src/main.rs is the quickstart; src/bin/crash_test.rs is the crash demo.

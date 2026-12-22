@@ -151,7 +151,7 @@ caller and tool by default.
 **macOS/Linux (curl):**
 
 ```bash
-curl -s -X POST http://localhost:5001/run | python -m json.tool
+curl -s -X POST http://localhost:5001/run | python3 -m json.tool
 ```
 
 **Windows (PowerShell):**
@@ -236,7 +236,7 @@ Trigger the client again:
 **macOS/Linux (curl):**
 
 ```bash
-curl -s -X POST http://localhost:5001/run | python -m json.tool
+curl -s -X POST http://localhost:5001/run | python3 -m json.tool
 ```
 
 **Windows (PowerShell):**
@@ -284,7 +284,7 @@ Trigger the client again:
 **macOS/Linux (curl):**
 
 ```bash
-curl -s -X POST http://localhost:5001/run | python -m json.tool
+curl -s -X POST http://localhost:5001/run | python3 -m json.tool
 ```
 
 **Windows (PowerShell):**
@@ -327,7 +327,7 @@ Trigger the client again:
 **macOS/Linux (curl):**
 
 ```bash
-curl -s -X POST http://localhost:5001/run | python -m json.tool
+curl -s -X POST http://localhost:5001/run | python3 -m json.tool
 ```
 
 **Windows (PowerShell):**
@@ -552,7 +552,7 @@ caller and tool by default.
 **macOS/Linux (curl):**
 
 ```bash
-curl -s -X POST http://localhost:5001/run | python -m json.tool
+curl -s -X POST http://localhost:5001/run | python3 -m json.tool
 ```
 
 **Windows (PowerShell):**

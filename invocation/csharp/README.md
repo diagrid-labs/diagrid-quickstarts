@@ -76,7 +76,8 @@ cd diagrid-quickstarts\invocation\csharp
 Install the dependencies for both the client and server applications.
 
 ```bash
-dotnet restore ./client && dotnet restore ./server
+dotnet restore ./client
+dotnet restore ./server
 ```
 
 ## 5. Run the application with Diagrid Cloud

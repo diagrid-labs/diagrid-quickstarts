@@ -15,7 +15,7 @@ This quickstart demonstrates how to build a durable agent using Dapr Agents and 
 Before you begin, ensure you have:
 
 1. [Diagrid CLI](https://docs.diagrid.io/references/diagrid/diagrid-cli-intro/) installed
-2. [Python 3.11, 3.12, or 3.13](https://www.python.org/downloads/)
+2. [Python 3.11, 3.12, or 3.13](https://www.python.org/downloads/) and [uv](https://docs.astral.sh/uv/getting-started/installation/)
 3. [An OpenAI API key](https://platform.openai.com/api-keys)
 
 ### Set up your local environment

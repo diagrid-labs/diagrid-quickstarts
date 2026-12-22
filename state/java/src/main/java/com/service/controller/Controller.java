@@ -24,7 +24,7 @@ public class Controller {
     @Autowired
     private DaprClient client;
 
-    private static final String STATESTORE_NAME = System.getenv().getOrDefault("STATESTORE_NAME", "kvstore");
+    private static final String STATESTORE_NAME = System.getenv().getOrDefault("STATESTORE_NAME", "statestore");
 
     // Health check endpoint
     @GetMapping(path = "/")
