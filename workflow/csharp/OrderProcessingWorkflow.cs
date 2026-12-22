@@ -38,14 +38,21 @@ namespace WorkflowApp.Workflows
                 nameof(ProcessPaymentActivity),
                 new PaymentRequest(orderId, order.Name, order.Quantity));
 
+            bool inventoryUpdated;
             try
             {
                 // Update the inventory
-                await context.CallActivityAsync(
+                InventoryResult update = await context.CallActivityAsync<InventoryResult>(
                     nameof(UpdateInventoryActivity),
                     new InventoryRequest(orderId, order.Name, order.Quantity));
+                inventoryUpdated = update.Success;
             }
             catch
+            {
+                inventoryUpdated = false;
+            }
+
+            if (!inventoryUpdated)
             {
                 await context.CallActivityAsync(
                     nameof(NotifyActivity),

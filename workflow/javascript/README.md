@@ -92,7 +92,7 @@ diagrid dev run -f workflow-quickstart.yaml --project workflow-quickstart --appr
 
 ## 6. Start and inspect a workflow instance
 
-The **Order Processing** workflow chains notification, inventory, payment, and shipping activities, see the diagram for more details.
+The **Order Processing** workflow chains notification, inventory, and payment activities, see the diagram for more details.
 
 ```mermaid
 ---

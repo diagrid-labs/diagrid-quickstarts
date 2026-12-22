@@ -13,7 +13,7 @@ public class CrashRunRequest {
   @JsonProperty("reference")
   private String reference = "ABC123";
 
-  // Seconds after scheduling at which the app kills ITSELF, so the crash needs neither a
+  // Seconds after the slow activity starts at which the app kills ITSELF, so the crash needs neither a
   // second caller nor a human racing the slow activity's window.
   //
   // Optional, and null means today's behaviour exactly: nothing is armed and you crash the
