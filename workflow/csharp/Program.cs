@@ -57,7 +57,7 @@ app.MapGet("/", () =>
 // Start new workflow - creates and schedules a new order processing workflow
 // POST /workflow/start
 // Body: { "name": "Car", "quantity": 2 }
-// Returns: { "instance_id": "uuid" }
+// Returns: { "instanceId": "uuid" }
 app.MapPost("/workflow/start", async (
     [FromBody] OrderPayload order,
     [FromServices] DaprWorkflowClient workflowClient) =>
@@ -252,7 +252,7 @@ app.MapPost("/crash/run", async (
 // Simulate a crash: kill this process outright, like SIGKILL. Demo only.
 // POST /crash/kill
 // Returns: nothing. The process is gone before a response can be written, so the caller
-// sees a connection reset.
+// gets no response (curl: "Empty reply from server").
 app.MapPost("/crash/kill", () =>
 {
     // Console.WriteLine plus an explicit flush, not app.Logger: the default console logger

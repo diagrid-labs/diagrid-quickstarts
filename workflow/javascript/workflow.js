@@ -98,15 +98,20 @@ const orderProcessingWorkflow = async function* (ctx, order) {
     quantity: order.quantity,
   });
 
+  let inventoryUpdated = false;
   try {
     // Update the inventory
-    yield ctx.callActivity(updateInventoryActivity, {
+    const updateResult = yield ctx.callActivity(updateInventoryActivity, {
       requestId: orderId,
       itemName: order.name,
       quantity: order.quantity,
     });
+    inventoryUpdated = updateResult.success;
   } catch (error) {
     console.error(`Error updating inventory: ${error}`);
+  }
+
+  if (!inventoryUpdated) {
     yield ctx.callActivity(notifyActivity, {
       message: `Order ${orderId} Failed! You are now getting a refund`,
     });

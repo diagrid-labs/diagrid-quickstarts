@@ -93,7 +93,7 @@ diagrid dev run -f workflow-quickstart.yaml --project workflow-quickstart --appr
 
 ## 6. Start and inspect a workflow instance
 
-The **Order Processing** workflow chains notification, inventory, payment, and shipping activities, see the diagram for more details.
+The **Order Processing** workflow chains notification, inventory, and payment activities, see the diagram for more details.
 
 ```mermaid
 ---
@@ -189,7 +189,7 @@ Invoke-RestMethod -Method Get -Uri "http://localhost:5001/workflow/status/$env:I
 
 **Any OS (VS Code REST Client):** open [`test.rest`](./test.rest) and click *Send Request* above the request — it reuses the instance ID from the start request automatically. Requires the [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) extension.
 
-The response is a JSON object with a `state` property holding the Dapr `WorkflowState` (runtime status, timestamps, and serialized input and output) and a `result` property holding the workflow's `OrderResult` output. Once the workflow has finished, the runtime status reads as completed.
+The response is a JSON object with a `state` property holding the Dapr `WorkflowState` (workflow name, runtime status, timestamps, and failure details) and a `result` property holding the workflow's `OrderResult` output. Once the workflow has finished, the runtime status reads as completed.
 
 ### 6.3 View in the Diagrid Console
 
@@ -286,7 +286,7 @@ Invoke-RestMethod -Method Post -Uri "http://localhost:5001/crash/kill"
 
 **Any OS (VS Code REST Client):** open [`test.rest`](./test.rest) and click *Send Request* above the *Crash Recovery: kill the app* request.
 
-The endpoint calls `Process.GetCurrentProcess().Kill()`, which is `SIGKILL` on macOS and Linux and `TerminateProcess` on Windows, so the process is gone before it can answer and this request itself reports a connection reset rather than a status code. That is expected: a process that answers politely has not crashed. The blocked request from step 7.1 sees a reset too, and `diagrid dev run` reports the app exited and ends the session.
+The endpoint calls `Process.GetCurrentProcess().Kill()`, which is `SIGKILL` on macOS and Linux and `TerminateProcess` on Windows, so the process is gone before it can answer and this request itself fails with an error such as curl's `Empty reply from server` rather than a status code. That is expected: a process that answers politely has not crashed. The blocked request from step 7.1 fails the same way, and `diagrid dev run` reports the app exited and ends the session.
 
 The workflow instance `trip-42` is unaffected. It lives in Diagrid, not in the process you just killed.
 
@@ -298,7 +298,7 @@ Start the application again with the same command as step 5:
 diagrid dev run -f workflow-quickstart.yaml --project workflow-quickstart --approve
 ```
 
-**That is the whole recovery. You do not have to send anything.** The run is not waiting on you: Diagrid has been retrying the interrupted activity the entire time the app was down, and it hands the pending work back within a second of the restarted app's worker reconnecting. The log below is usually scrolling before you can type.
+**That is the whole recovery. You do not have to send anything.** The run is not waiting on you: Diagrid keeps the interrupted activity pending while the app is down, and hands it back within a second of the restarted app's worker reconnecting. The log below is usually scrolling before you can type.
 
 **Read the app log carefully, because this is the whole proof:**
 
@@ -336,7 +336,7 @@ Send it while the slow activity is still re-running and it simply blocks until t
 
 ### 7.5 View in the Diagrid Console
 
-Open the [Workflow viewer](https://console.diagrid.io/workflows/executions) and select the instance named `trip-42`. The trace shows one execution, not two, with the interrupted activity attempted twice and every other activity once.
+Open the [Workflow viewer](https://console.diagrid.io/workflows/executions) and select the instance named `trip-42`. The trace shows one execution, not two, and each activity appears once. The interrupted activity shows a much longer duration, because that time covers both attempts and the time the app was down.
 
 > **The instance ID is a handle you own.** A durable activity is *at-least-once*, so make side-effecting work idempotent by keying off a business value, as `CommitReservationActivity` keys its confirmation code off the booking reference. To run the demo again, pick a new ID: this one now names a finished run, and re-issuing it would only attach to that.
 

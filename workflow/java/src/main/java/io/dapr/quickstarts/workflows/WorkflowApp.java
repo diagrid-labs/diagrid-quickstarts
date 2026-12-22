@@ -241,8 +241,8 @@ public class WorkflowApp {
   /**
    * Simulate a crash: halt the JVM abruptly, like SIGKILL. Demo only.
    * POST /crash/kill
-   * Returns: nothing. The process is gone before a response can be written, so the caller sees a
-   * connection reset.
+   * Returns: nothing. The process is gone before a response can be written, so the caller gets no
+   * response (curl: "Empty reply from server").
    */
   @PostMapping("/crash/kill")
   public void crashKill() {
