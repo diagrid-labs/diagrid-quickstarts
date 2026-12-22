@@ -145,7 +145,7 @@ The expected response body is:
 
 ### 6.3 View in the Diagrid Console
 
-Open the [KV Store data explorer](https://console.diagrid.io/kv-store/kvstore) in the Diagrid Console (Resources > Managed KV store) and confirm the key-value pair saved by your application appears.
+Open the [KV Store data explorer](https://console.diagrid.io/kv-store/kvstore) in the Diagrid Console (**Manage > Components**, then select `statestore`) and confirm the key-value pair saved by your application appears.
 
 ## 7. Clean Up
 
