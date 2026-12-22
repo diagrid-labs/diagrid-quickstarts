@@ -76,7 +76,8 @@ cd diagrid-quickstarts\invocation\javascript
 Install the dependencies for both the client and server applications.
 
 ```bash
-npm install --prefix ./client && npm install --prefix ./server
+npm install --prefix ./client
+npm install --prefix ./server
 ```
 
 ## 5. Run the application with Diagrid Cloud

@@ -78,7 +78,8 @@ cd diagrid-quickstarts\pubsub\csharp
 Install the dependencies for both the publisher and subscriber applications.
 
 ```bash
-dotnet restore ./publisher && dotnet restore ./subscriber
+dotnet restore ./publisher
+dotnet restore ./subscriber
 ```
 
 ## 5. Run the application with Diagrid Cloud

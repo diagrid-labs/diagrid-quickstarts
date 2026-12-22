@@ -77,7 +77,8 @@ cd diagrid-quickstarts\invocation\java
 Install the dependencies for both the client and server applications.
 
 ```bash
-mvn clean install -f ./client && mvn clean install -f ./server
+mvn clean install -f ./client
+mvn clean install -f ./server
 ```
 
 ## 5. Run the application with Diagrid Cloud

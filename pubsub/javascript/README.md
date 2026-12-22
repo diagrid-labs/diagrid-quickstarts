@@ -78,7 +78,8 @@ cd diagrid-quickstarts\pubsub\javascript
 Install the dependencies for both the publisher and subscriber applications.
 
 ```bash
-npm install --prefix ./publisher && npm install --prefix ./subscriber
+npm install --prefix ./publisher
+npm install --prefix ./subscriber
 ```
 
 ## 5. Run the application with Diagrid Cloud
@@ -89,7 +90,7 @@ The `diagrid dev run` command creates your Diagrid project, provisions resources
 diagrid dev run -f pubsub-quickstart.yaml --project pubsub-quickstart --approve
 ```
 
-> **Tip:** Wait a few seconds until you see the logs `Connected App ID "publisher" to http://localhost:5001` and `Connected App ID "subscriber" to http://localhost:5002` in the terminal before proceeding, to ensure both applications are up and running.
+> **Tip:** Wait until you see the log `Connected App ID "subscriber" to http://localhost:5002` and the startup logs of both apps in the terminal before proceeding.
 
 ## 6. Publish and receive a message
 

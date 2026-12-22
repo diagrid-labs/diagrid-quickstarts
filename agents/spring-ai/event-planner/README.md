@@ -29,7 +29,7 @@ There is no durability code anywhere in it: adding the starter to the classpath 
 ## Setup
 
 ```bash
-cd event-planner
+cd agents/spring-ai/event-planner
 
 # Build the project (pre-downloads dependencies)
 mvn package -DskipTests

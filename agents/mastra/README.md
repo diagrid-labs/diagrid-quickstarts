@@ -55,11 +55,22 @@ $env:OPENAI_API_KEY = "your-key-here"
 
 To run against a local [Ollama](https://ollama.com) model instead of OpenAI — no API key needed:
 
+**macOS/Linux (bash/zsh):**
+
 ```bash
 ollama serve &
 ollama pull qwen3:0.6b
 export OLLAMA_ENDPOINT="http://localhost:11434/v1"
 export OLLAMA_MODEL="qwen3:0.6b"   # optional, this is the default
+```
+
+**Windows (PowerShell):**
+
+```powershell
+Start-Process ollama -ArgumentList "serve"
+ollama pull qwen3:0.6b
+$env:OLLAMA_ENDPOINT = "http://localhost:11434/v1"
+$env:OLLAMA_MODEL = "qwen3:0.6b"   # optional, this is the default
 ```
 
 ## Run with Diagrid
